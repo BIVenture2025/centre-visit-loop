@@ -292,13 +292,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P5 esc"
+                "Literal": {
+                  "Value": "'Actions escalated, by raising coach'"
                 }
               }
             },
@@ -349,13 +344,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P5 esc"
+                "Literal": {
+                  "Value": "'Not done by 7 days after the due date'"
                 }
               }
             },

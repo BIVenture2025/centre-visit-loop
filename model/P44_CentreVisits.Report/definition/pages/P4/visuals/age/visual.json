@@ -293,13 +293,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P4 age"
+                "Literal": {
+                  "Value": "'Open actions by age'"
                 }
               }
             },
@@ -350,13 +345,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P4 age"
+                "Literal": {
+                  "Value": "'Days since raised'"
                 }
               }
             },

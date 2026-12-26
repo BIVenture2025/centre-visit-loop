@@ -381,13 +381,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P5 coach_mx"
+                "Literal": {
+                  "Value": "'Coach view'"
                 }
               }
             },
@@ -438,13 +433,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P5 coach_mx"
+                "Literal": {
+                  "Value": "'Index and change are for the coach''s own centres'"
                 }
               }
             },

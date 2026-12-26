@@ -302,13 +302,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P2 missed"
+                "Literal": {
+                  "Value": "'Missed visits'"
                 }
               }
             },
@@ -359,13 +354,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P2 missed"
+                "Literal": {
+                  "Value": "'Newest first'"
                 }
               }
             },

@@ -334,13 +334,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P4 overdue"
+                "Literal": {
+                  "Value": "'Overdue actions'"
                 }
               }
             },
@@ -391,13 +386,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P4 overdue"
+                "Literal": {
+                  "Value": "'Oldest due date first'"
                 }
               }
             },

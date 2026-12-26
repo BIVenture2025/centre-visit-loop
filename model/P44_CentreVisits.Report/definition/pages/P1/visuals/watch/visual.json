@@ -331,13 +331,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P1 watch"
+                "Literal": {
+                  "Value": "'Centres to visit first'"
                 }
               }
             },
@@ -388,13 +383,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P1 watch"
+                "Literal": {
+                  "Value": "'Top 8 by visit priority'"
                 }
               }
             },

@@ -293,13 +293,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P1 hi_trend"
+                "Literal": {
+                  "Value": "'Health index by month'"
                 }
               }
             },
@@ -350,13 +345,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P1 hi_trend"
+                "Literal": {
+                  "Value": "'Average of the last three visit scores, rated centres'"
                 }
               }
             },

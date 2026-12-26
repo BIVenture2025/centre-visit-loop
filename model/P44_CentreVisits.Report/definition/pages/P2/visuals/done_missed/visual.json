@@ -337,13 +337,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P2 done_missed"
+                "Literal": {
+                  "Value": "'Planned visits done and missed, by month'"
                 }
               }
             },
@@ -394,13 +389,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P2 done_missed"
+                "Literal": {
+                  "Value": "'Plans due on or before the as-of date'"
                 }
               }
             },

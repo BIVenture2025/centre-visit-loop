@@ -292,13 +292,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P4 held_cat"
+                "Literal": {
+                  "Value": "'Fixes that held 90 days, by category'"
                 }
               }
             },
@@ -349,13 +344,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P4 held_cat"
+                "Literal": {
+                  "Value": "'Not raised again at the centre within 90 days'"
                 }
               }
             },

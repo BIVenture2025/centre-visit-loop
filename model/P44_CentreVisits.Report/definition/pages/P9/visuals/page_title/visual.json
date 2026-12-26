@@ -65,13 +65,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "PT P9"
+                "Literal": {
+                  "Value": "'Report guide and data dictionary'"
                 }
               }
             },

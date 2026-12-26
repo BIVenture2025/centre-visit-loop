@@ -292,13 +292,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P6 didnt"
+                "Literal": {
+                  "Value": "'What did not work'"
                 }
               }
             },
@@ -349,13 +344,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P6 didnt"
+                "Literal": {
+                  "Value": "'Each one raises an action'"
                 }
               }
             },

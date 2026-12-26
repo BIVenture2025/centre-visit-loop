@@ -349,13 +349,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P3 tier_now"
+                "Literal": {
+                  "Value": "'Champion 70+, Developing 50 to 69, Critical under 50'"
                 }
               }
             },

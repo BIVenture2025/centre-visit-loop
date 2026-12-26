@@ -1,0 +1,31 @@
+/// A centre-month value at the latest month in context. @param valueExpr the value to read. @param monthsBack 0 for the latest month, or how many months earlier.
+function 'Local.AtLatestMonth' =
+		( valueExpr : SCALAR EXPR, monthsBack : INT64 ) =>
+			VAR LatestMonth = MAX ( fact_centre_month[MonthStart] )
+			VAR Result =
+			    CALCULATE (
+			        valueExpr,
+			        REMOVEFILTERS ( dim_date ),
+			        fact_centre_month[MonthStart] = EDATE ( LatestMonth, -monthsBack )
+			    )
+			RETURN Result
+	lineageTag: f871aab8-8e9f-5dbd-af0f-333d245adc25
+
+/// Centres in one tier at the latest month in context; 0 when there are none. @param tierName Champion, Developing or Critical.
+function 'Local.CentresInTier' =
+		( tierName : STRING ) =>
+			VAR TierCentres =
+			    Local.AtLatestMonth (
+			        CALCULATE ( COUNTROWS ( fact_centre_month ), fact_centre_month[Tier] = tierName ),
+			        0
+			    )
+			VAR Result = COALESCE ( TierCentres, 0 )
+			RETURN Result
+	lineageTag: 630d2477-6d7e-592f-8667-469354f2ec4f
+
+/// One result of the risk model test on the held-out quarter. @param scoreColumn the Model or the Baseline column. @param metricName metric as stored in the table.
+function 'Local.ModelMetric' =
+		( scoreColumn : COLUMNREF, metricName : STRING ) =>
+			CALCULATE ( MAX ( scoreColumn ), gold_model_eval[Metric] = metricName )
+	lineageTag: d66b61f3-1721-5fb5-8037-f9b31d6f1364
+

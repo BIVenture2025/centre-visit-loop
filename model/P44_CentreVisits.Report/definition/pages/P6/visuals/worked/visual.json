@@ -292,13 +292,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P6 worked"
+                "Literal": {
+                  "Value": "'What worked'"
                 }
               }
             },
@@ -349,13 +344,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P6 worked"
+                "Literal": {
+                  "Value": "'As the coach reported it'"
                 }
               }
             },

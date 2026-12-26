@@ -3,7 +3,8 @@
 
 Shapes: Direct Lake on OneLake partitions, _measures hosted on a one-row gold table,
 dateTime + UnderlyingDateTimeDataType = Date, compatibility 1702, roles; pbir_kit primitives at
-visual 2.11.0 / page 2.1.0; every page title, page subtitle, visual title and visual subtitle a DAX text measure.
+visual 2.11.0 / page 2.1.0. Repeated logic is a Local. function, a title that
+carries a number, a date or a filter is a text measure, a title with fixed text is typed in the visual.
 Theme: kit/P40_EditorialPaper_Theme.json. Measures follow the Design Package section 6 contracts.
 
     python build_bi.py <theme.json> <pbir_kit dir> <out dir> <workspace id> <lakehouse id>
@@ -103,67 +104,109 @@ RELS = [("fact_visit", "CentreCode", "dim_centre", "CentreCode"), ("fact_visit",
         ("gold_centre_score", "CentreCode", "dim_centre", "CentreCode"), ("gold_risk_test", "CentreCode", "dim_centre", "CentreCode")]
 REGIONS = ["Klang Valley", "Penang", "Johor", "Perak"]
 
-LATEST = "VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )"
+FUNCTIONS = [  # (name, parameters, body, description); written to definition/functions.tmdl
+    ("Local.AtLatestMonth", "valueExpr : SCALAR EXPR, monthsBack : INT64",
+     "VAR LatestMonth = MAX ( fact_centre_month[MonthStart] )\n"
+     "VAR Result =\n    CALCULATE (\n        valueExpr,\n        REMOVEFILTERS ( dim_date ),\n        fact_centre_month[MonthStart] = EDATE ( LatestMonth, -monthsBack )\n    )\n"
+     "RETURN Result",
+     "A centre-month value at the latest month in context. @param valueExpr the value to read. @param monthsBack 0 for the latest month, or how many months earlier."),
+    ("Local.CentresInTier", "tierName : STRING",
+     "VAR TierCentres =\n    Local.AtLatestMonth (\n        CALCULATE ( COUNTROWS ( fact_centre_month ), fact_centre_month[Tier] = tierName ),\n        0\n    )\n"
+     "VAR Result = COALESCE ( TierCentres, 0 )\nRETURN Result",
+     "Centres in one tier at the latest month in context; 0 when there are none. @param tierName Champion, Developing or Critical."),
+    ("Local.ModelMetric", "scoreColumn : COLUMNREF, metricName : STRING",
+     "CALCULATE ( MAX ( scoreColumn ), gold_model_eval[Metric] = metricName )",
+     "One result of the risk model test on the held-out quarter. @param scoreColumn the Model or the Baseline column. @param metricName metric as stored in the table."),
+]
 MEASURES = [  # (name, dax, format, folder, description)
     ("As Of", "MAX ( _measures[AsOf] )", "d mmm yyyy", "Core", "The date the data runs to."),
-    ("Centres", "COUNTROWS ( dim_centre )", "#,0", "Core", None),
-    ("Visits", "COUNTROWS ( fact_visit )", "#,0", "Visits", None),
+    ("Centres", "COUNTROWS ( dim_centre )", "#,0", "Core",
+     "Number of centres."),
+    ("Visits", "COUNTROWS ( fact_visit )", "#,0", "Visits",
+     "Visits submitted."),
     ("Unplanned Visits", "CALCULATE ( [Visits], fact_visit[IsPlanned] = 0 )", "#,0", "Visits", "Visits with no plan behind them."),
-    ("Avg Visit Score", "AVERAGE ( fact_visit[VisitScore] )", "0.0", "Visits", None),
+    ("Avg Visit Score", "AVERAGE ( fact_visit[VisitScore] )", "0.0", "Visits",
+     "Average visit score, 0 to 100."),
     ("KP2026 Visit Share", 'DIVIDE ( CALCULATE ( [Visits], fact_visit[Objective] = "Curriculum coaching (KP2026)" ), [Visits] )', "0.0%", "Visits",
      "Share of visits whose main objective is coaching on the KP2026 preschool curriculum."),
     ("Findings", "COUNTROWS ( fact_finding )", "#,0", "Visits", "Survey items ticked."),
     ("Plans Due", "CALCULATE ( COUNTROWS ( fact_plan ), fact_plan[IsDue] = 1 )", "#,0", "Coverage", "Plans on or before the as-of date."),
-    ("Plans Done", 'CALCULATE ( [Plans Due], fact_plan[Status] = "Done" )', "#,0", "Coverage", None),
-    ("Plans Missed", 'CALCULATE ( [Plans Due], fact_plan[Status] = "Missed" )', "#,0", "Coverage", None),
+    ("Plans Done", 'CALCULATE ( [Plans Due], fact_plan[Status] = "Done" )', "#,0", "Coverage",
+     "Due plans with a visit made."),
+    ("Plans Missed", 'CALCULATE ( [Plans Due], fact_plan[Status] = "Missed" )', "#,0", "Coverage",
+     "Due plans with no visit made."),
     ("Coverage %", "DIVIDE ( [Plans Done], [Plans Done] + [Plans Missed] )", "0.0%", "Coverage", "Visits done as planned: done / (done + missed)."),
-    ("Health Index", LATEST + "\nRETURN\n    CALCULATE ( AVERAGE ( fact_centre_month[HealthIndex] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )",
-     "0.0", "Health", "Average over rated centres of the last three visit scores, at the latest month in context."),
-    ("Health Index 3m Ago", LATEST + "\nRETURN\n    CALCULATE ( AVERAGE ( fact_centre_month[HealthIndex] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = EDATE ( _m, -3 ) )",
-     "0.0", "Health", None),
-    ("Health Index Change", "VAR _now = [Health Index]\nVAR _then = [Health Index 3m Ago]\nRETURN\n    IF ( NOT ISBLANK ( _now ) && NOT ISBLANK ( _then ), _now - _then )",
-     "+0.0;-0.0;0.0", "Health", "Change over three months."),
-    ("Champion Centres", LATEST + '\nRETURN\n    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Champion" ), 0 )', "#,0", "Health", None),
-    ("Developing Centres", LATEST + '\nRETURN\n    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Developing" ), 0 )', "#,0", "Health", None),
-    ("Critical Centres", LATEST + '\nRETURN\n    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Critical" ), 0 )', "#,0", "Health", None),
+    ("Health Index", "Local.AtLatestMonth ( AVERAGE ( fact_centre_month[HealthIndex] ), 0 )", "0.0", "Health",
+     "Average over rated centres of the last three visit scores, at the latest month in context."),
+    ("Health Index 3m Ago", "Local.AtLatestMonth ( AVERAGE ( fact_centre_month[HealthIndex] ), 3 )  -- allowed: the three months are in the name", "0.0", "Health",
+     "Health index three months before the latest month in context."),
+    ("Health Index Change", "VAR IndexNow = [Health Index]\nVAR IndexThen = [Health Index 3m Ago]\nVAR Result = IF ( NOT ISBLANK ( IndexNow ) && NOT ISBLANK ( IndexThen ), IndexNow - IndexThen )\nRETURN Result", "+0.0;-0.0;0.0", "Health",
+     "Change in the health index over three months; blank unless both values exist."),
+    ("Champion Centres", 'Local.CentresInTier ( "Champion" )', "#,0", "Health",
+     "Centres in the Champion tier (health index 70 and over) at the latest month in context."),
+    ("Developing Centres", 'Local.CentresInTier ( "Developing" )', "#,0", "Health",
+     "Centres in the Developing tier (health index 50 to 69) at the latest month in context."),
+    ("Critical Centres", 'Local.CentresInTier ( "Critical" )', "#,0", "Health",
+     "Centres in the Critical tier (health index under 50) at the latest month in context."),
     ("Centres in Tier", "COUNTROWS ( fact_centre_month )", "#,0", "Health", "Centre-months; use with a month and a tier."),
-    ("Tier Now", LATEST + "\nRETURN\n    IF ( HASONEVALUE ( dim_centre[CentreCode] ), CALCULATE ( SELECTEDVALUE ( fact_centre_month[Tier] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m ) )",
-     None, "Health", None),
-    ("Actions Raised", "COUNTROWS ( fact_action )", "#,0", "Actions", None),
+    ("Tier Now", "IF (\n    HASONEVALUE ( dim_centre[CentreCode] ),\n    Local.AtLatestMonth ( SELECTEDVALUE ( fact_centre_month[Tier] ), 0 )\n)", None, "Health",
+     "Tier of a single centre at the latest month in context; blank for a group of centres."),
+    ("Actions Raised", "COUNTROWS ( fact_action )", "#,0", "Actions",
+     "Actions raised from visit findings."),
     ("Open Actions", 'CALCULATE ( [Actions Raised], fact_action[Status] = "Open" )', "#,0", "Actions", "Not yet done by the centre."),
     ("Awaiting Check", 'CALCULATE ( [Actions Raised], fact_action[Status] = "Awaiting check" )', "#,0", "Actions", "Done by the centre, not yet checked at a visit."),
     ("Overdue Actions", "CALCULATE ( [Actions Raised], fact_action[IsOverdue] = 1 )", "#,0", "Actions", "Open and past the due date."),
-    ("Escalated Open Actions", "CALCULATE ( [Actions Raised], fact_action[IsOpen] = 1, fact_action[EscalatedFlag] = 1 )", "#,0", "Actions", None),
-    ("Actions Fixed", 'CALCULATE ( [Actions Raised], fact_action[Status] = "Fixed" )', "#,0", "Actions", None),
+    ("Escalated Open Actions", "CALCULATE ( [Actions Raised], fact_action[IsOpen] = 1, fact_action[EscalatedFlag] = 1 )", "#,0", "Actions",
+     "Open actions passed up because they were not done by 7 days after the due date."),
+    ("Actions Fixed", 'CALCULATE ( [Actions Raised], fact_action[Status] = "Fixed" )', "#,0", "Actions",
+     "Actions checked fixed at a visit."),
     ("Avg Days to Close", "AVERAGE ( fact_action[DaysToClose] )", "0.0", "Actions", "Raised to checked fixed at a visit."),
     ("Avg Days to Done", "AVERAGE ( fact_action[DaysToDone] )", "0.0", "Actions", "Raised to reported done by the centre."),
     ("Fix Held %", 'DIVIDE ( CALCULATE ( [Actions Raised], fact_action[FixHeld] = "Held" ), CALCULATE ( [Actions Raised], fact_action[FixHeld] IN { "Held", "Not held" } ) )',
      "0.0%", "Actions", "Fixed 90+ days ago and not raised again at the centre within 90 days."),
     ("Escalation Share", "DIVIDE ( CALCULATE ( [Actions Raised], fact_action[EscalatedFlag] = 1 ), [Actions Raised] )", "0.0%", "Actions",
      "Escalated: not done by 7 days after the due date."),
-    ("Enrolled", "VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[Enrolled] ) )\nRETURN\n    "
-     "CALCULATE ( SUM ( fact_centre_month[Enrolled] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )", "#,0", "Outcomes",
+    ("Enrolled", "VAR LatestMonth = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[Enrolled] ) )\nVAR Result =\n    CALCULATE (\n        SUM ( fact_centre_month[Enrolled] ),\n        REMOVEFILTERS ( dim_date ),\n        fact_centre_month[MonthStart] = LatestMonth\n    )\nRETURN Result", "#,0", "Outcomes",
      "Tadika children enrolled at the latest month with data in context."),
-    ("Enrolled Taska", "VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[EnrolledTaska] ) )\nRETURN\n    "
-     "CALCULATE ( SUM ( fact_centre_month[EnrolledTaska] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )", "#,0", "Outcomes", None),
-    ("Attendance", "AVERAGE ( fact_centre_month[AttendanceRate] )", "0.0%", "Outcomes", None),
+    ("Enrolled Taska", "VAR LatestMonth = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[EnrolledTaska] ) )\nVAR Result =\n    CALCULATE (\n        SUM ( fact_centre_month[EnrolledTaska] ),\n        REMOVEFILTERS ( dim_date ),\n        fact_centre_month[MonthStart] = LatestMonth\n    )\nRETURN Result", "#,0", "Outcomes",
+     "Taska children (under 4) enrolled at the latest month with data in context."),
+    ("Attendance", "AVERAGE ( fact_centre_month[AttendanceRate] )", "0.0%", "Outcomes",
+     "Average attendance rate across centres and months."),
     ("Parent Pulse", "AVERAGE ( fact_centre_month[ParentPulse] )", "0.00", "Outcomes", "Parent survey, 1 to 5."),
-    ("Visits per Centre in Quarter", "AVERAGE ( fact_centre_quarter[VisitsInQuarter] )", "0.0", "Outcomes", None),
-    ("Enrolment Change in Quarter", "AVERAGE ( fact_centre_quarter[EnrolChangePct] )", "+0.0%;-0.0%;0.0%", "Outcomes", None),
+    ("Visits per Centre in Quarter", "AVERAGE ( fact_centre_quarter[VisitsInQuarter] )", "0.0", "Outcomes",
+     "Average visits per centre in a calendar quarter."),
+    ("Enrolment Change in Quarter", "AVERAGE ( fact_centre_quarter[EnrolChangePct] )", "+0.0%;-0.0%;0.0%", "Outcomes",
+     "Average change in tadika enrolment per centre over a calendar quarter."),
     ("Slip Rate Next Quarter", "AVERAGE ( fact_centre_quarter[SlippedNext] )", "0.0%", "Risk", "Share of centres that slipped the following quarter."),
     ("Centres Scored", "COUNTROWS ( gold_centre_score )", "#,0", "Risk", "Centres with a current score."),
     ("Visit Priority", "MAX ( gold_centre_score[Priority] )", "0.0", "Risk", "50 x risk + 30 x visit lateness + 20 x overdue actions."),
-    ("Priority Rank", "MIN ( gold_centre_score[PriorityRank] )", "0", "Risk", None),
-    ("Risk Score", "AVERAGE ( gold_centre_score[RiskScore] )", "0.00", "Risk", None),
-    ("High Risk Centres", 'COALESCE ( CALCULATE ( COUNTROWS ( gold_centre_score ), gold_centre_score[RiskBand] = "High" ), 0 )', "#,0", "Risk", None),
-    ("Model AUC", 'CALCULATE ( MAX ( gold_model_eval[Model] ), gold_model_eval[Metric] = "AUC (held-out quarter)" )', "0.00", "Risk", None),
-    ("Baseline AUC", 'CALCULATE ( MAX ( gold_model_eval[Baseline] ), gold_model_eval[Metric] = "AUC (held-out quarter)" )', "0.00", "Risk", None),
-    ("Model Top 10 Precision", 'CALCULATE ( MAX ( gold_model_eval[Model] ), gold_model_eval[Metric] = "Precision in top 10" )', "0%", "Risk", None),
-    ("Baseline Top 10 Precision", 'CALCULATE ( MAX ( gold_model_eval[Baseline] ), gold_model_eval[Metric] = "Precision in top 10" )', "0%", "Risk", None),
+    ("Priority Rank", "MIN ( gold_centre_score[PriorityRank] )", "0", "Risk",
+     "Place in the coach's visit order; 1 is visit first."),
+    ("Risk Score", "AVERAGE ( gold_centre_score[RiskScore] )", "0.00", "Risk",
+     "Average risk score used for the visit priority, 0 to 1."),
+    ("High Risk Centres", 'COALESCE ( CALCULATE ( COUNTROWS ( gold_centre_score ), gold_centre_score[RiskBand] = "High" ), 0 )', "#,0", "Risk",
+     "Centres in the High risk band."),
+    ("Model AUC", 'Local.ModelMetric ( gold_model_eval[Model], "AUC (held-out quarter)" )', "0.00", "Risk",
+     "Risk model's AUC on the held-out quarter: 0.5 is chance, 1 is perfect ranking."),
+    ("Baseline AUC", 'Local.ModelMetric ( gold_model_eval[Baseline], "AUC (held-out quarter)" )', "0.00", "Risk",
+     "AUC of the baseline (a centre that slipped this quarter slips next) on the held-out quarter."),
+    ("Model Top 10 Precision", 'Local.ModelMetric ( gold_model_eval[Model], "Precision in top 10" )', "0%", "Risk",
+     "Share of the model's ten riskiest centres that did slip in the held-out quarter."),
+    ("Baseline Top 10 Precision", 'Local.ModelMetric ( gold_model_eval[Baseline], "Precision in top 10" )', "0%", "Risk",
+     "Share of the baseline's ten riskiest centres that did slip in the held-out quarter."),
     ("Priority Source", "MAX ( _measures[ModelUsed] )", None, "Risk", "Model or Rule: what drives the visit priority."),
-    ("Next Visit Due", "MIN ( gold_centre_score[NextVisitDue] )", "d mmm yyyy", "Risk", None),
+    ("Next Visit Due", "MIN ( gold_centre_score[NextVisitDue] )", "d mmm yyyy", "Risk",
+     "Earliest date the next visit is due."),
 ]
 TEXT = {}
+
+
+def fn_block():
+    """definition/functions.tmdl in the shape the modeling MCP writes."""
+    out_f = []
+    for n_, params, body, desc in FUNCTIONS:
+        out_f += ["/// " + desc, "function '%s' =" % n_, "\t\t( %s ) =>" % params] + ["\t\t\t" + ln for ln in body.split("\n")] + ["\tlineageTag: %s" % lt("f", n_), ""]
+    return "\n".join(out_f) + "\n"
 
 
 def q(t):
@@ -185,7 +228,7 @@ def n0(mname):
 
 ASOF = 'FORMAT ( [As Of], "d mmm yyyy" )'
 SCOPE = 'IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" )'
-SUB = SCOPE + ' & " | data to " & ' + ASOF
+tm("Page Subtitle", SCOPE + ' & " | data to " & ' + ASOF)
 
 
 # ------------------------------------------------------------------------------------------------------------------------ report
@@ -211,9 +254,9 @@ def bind(v, page, title, subtitle=None):
         if txt is None:
             vco.pop(key, None)
             continue
-        n = tm(f"{tag} {page} {v['name']}", txt[1:] if txt.startswith("=") else q(txt))
+        text = mtext(E, tm(f"{tag} {page} {v['name']}", txt[1:])) if txt.startswith("=") else s(txt)   # "=" marks DAX; fixed text is typed
         size, colr, bold = (11, INK, True) if key == "title" else (9, SEC, False)
-        vco[key] = [{"properties": {"show": b(True), "text": mtext(E, n), "fontSize": num(size), "bold": b(bold),
+        vco[key] = [{"properties": {"show": b(True), "text": text, "fontSize": num(size), "bold": b(bold),
                                     "fontColor": color(colr), "titleWrap": b(True)}}]
     return v
 
@@ -255,8 +298,9 @@ def region_slicer():
     return v
 
 
-def header(page, title_dax, subtitle_dax, slicers=True):
-    t, st = tm(f"PT {page}", title_dax), tm(f"PS {page}", subtitle_dax)
+def header(page, title_dax, slicers=True):
+    """Page headline (its own measure) and the one shared subtitle: regions shown and the data date."""
+    t, st = tm(f"PT {page}", title_dax) if title_dax else None, "Page Subtitle"
     v = [takeaway("page_title", P(24, 8, 1020, 34, 1, 1), E, t, size=15, colr=INK, bold=True, alt="Page headline, computed from the data."),
          takeaway("page_subtitle", P(24, 40, 1020, 28, 2, 2), E, st, size=10, colr=SEC, alt="Page subtitle, computed from the data."),
          rule("divider_top", P(24, 74, 1232, 2, 3, 999)), nav_bar()]
@@ -285,7 +329,7 @@ Y0 = 118      # body starts under the pill navigation
 
 def p1():
     pg = "P1"
-    v = header(pg, '"Visits done as planned: " & ' + pct("Coverage %") + ' & ". " & ' + n0("Critical Centres") + ' & " centres are Critical, " & ' + n0("Overdue Actions") + ' & " actions are overdue"', SUB)
+    v = header(pg, '"Visits done as planned: " & ' + pct("Coverage %") + ' & ". " & ' + n0("Critical Centres") + ' & " centres are Critical, " & ' + n0("Overdue Actions") + ' & " actions are overdue"')
     v.append(card("kpi_p1", 24, Y0, 1232, 92, ["Centres", "Health Index", "Coverage %", "Open Actions", "Overdue Actions", "Critical Centres"],
                   "Centres, average health index, share of planned visits done, open actions, overdue actions and Critical centres."))
     v.append(ch("hi_trend", "lineChart", 24, Y0 + 104, 600, 250, column("dim_date", "MonthStart", "Month"), [m("Health Index")], pg,
@@ -304,7 +348,7 @@ def p1():
 
 def p2():
     pg = "P2"
-    v = header(pg, pct("Coverage %") + ' & " of due visits done (" & ' + n0("Plans Done") + ' & " of " & ' + n0("Plans Due") + ' & "); " & ' + n0("Plans Missed") + ' & " missed"', SUB)
+    v = header(pg, pct("Coverage %") + ' & " of due visits done (" & ' + n0("Plans Done") + ' & " of " & ' + n0("Plans Due") + ' & "); " & ' + n0("Plans Missed") + ' & " missed"')
     v.append(card("kpi_p2", 24, Y0, 1232, 92, ["Plans Due", "Plans Done", "Plans Missed", "Coverage %", "Unplanned Visits"],
                   "Plans due, done and missed, share done, and visits made with no plan."))
     v.append(ch("done_missed", "columnChart", 24, Y0 + 104, 760, 270, column("dim_date", "MonthStart", "Month"), [m("Plans Done", "Done"), m("Plans Missed", "Missed")], pg,
@@ -323,7 +367,7 @@ def p2():
 
 def p3():
     pg = "P3"
-    v = header(pg, '"Health index " & FORMAT ( [Health Index], "0.0" ) & ": " & ' + n0("Champion Centres") + ' & " Champion, " & ' + n0("Developing Centres") + ' & " Developing, " & ' + n0("Critical Centres") + ' & " Critical"', SUB)
+    v = header(pg, '"Health index " & FORMAT ( [Health Index], "0.0" ) & ": " & ' + n0("Champion Centres") + ' & " Champion, " & ' + n0("Developing Centres") + ' & " Developing, " & ' + n0("Critical Centres") + ' & " Critical"')
     v.append(ch("hi_region", "lineChart", 24, Y0, 760, 300, column("dim_date", "MonthStart", "Month"), [m("Health Index")], pg,
                 "Health index by region, monthly", "Average of the last three visit scores", "Line chart of the health index by region and month.",
                 series=column("dim_centre", "Region"), legend=True, labels=False, value_axis=True, sort=by_column("dim_date", "MonthStart")))
@@ -339,7 +383,7 @@ def p3():
 
 def p4():
     pg = "P4"
-    v = header(pg, n0("Open Actions") + ' & " open, " & ' + n0("Overdue Actions") + ' & " overdue. Done in " & FORMAT ( [Avg Days to Done], "0" ) & " days on average; checked fixed in " & FORMAT ( [Avg Days to Close], "0" )', SUB)
+    v = header(pg, n0("Open Actions") + ' & " open, " & ' + n0("Overdue Actions") + ' & " overdue. Done in " & FORMAT ( [Avg Days to Done], "0" ) & " days on average; checked fixed in " & FORMAT ( [Avg Days to Close], "0" )')
     v.append(card("kpi_p4", 24, Y0, 1232, 92, ["Actions Raised", "Open Actions", "Overdue Actions", "Awaiting Check", "Avg Days to Done", "Avg Days to Close", "Fix Held %"],
                   "Actions raised, open, overdue and awaiting a check; average days to done and to close; share of fixes that held 90 days."))
     v.append(ch("age", "clusteredBarChart", 24, Y0 + 104, 400, 270, column("fact_action", "AgeBand", "Age"), [m("Open Actions", "Open")], pg,
@@ -360,7 +404,7 @@ def p4():
 
 def p5():
     pg = "P5"
-    v = header(pg, '"Escalated actions: " & ' + pct("Escalation Share") + ' & " overall; highest for " & CALCULATE ( MAXX ( TOPN ( 1, VALUES ( dim_team[TeamName] ), [Escalation Share] ), dim_team[TeamName] ), dim_team[Role] = "Coach" )', SUB)
+    v = header(pg, '"Escalated actions: " & ' + pct("Escalation Share") + ' & " overall; highest for " & CALCULATE ( MAXX ( TOPN ( 1, VALUES ( dim_team[TeamName] ), [Escalation Share] ), dim_team[TeamName] ), dim_team[Role] = "Coach" )')
     v.append(ch("esc", "clusteredBarChart", 24, Y0, 460, 444, column("dim_team", "TeamName", "Coach"), [m("Escalation Share")], pg,
                 "Actions escalated, by raising coach", "Not done by 7 days after the due date", "Bar chart of the share of actions escalated for each coach.",
                 colors=[ORANGE], sort=by_measure(E, "Escalation Share"), filters=[cat_filter("fCoach", "dim_team", "Role", ["Coach"])]))
@@ -375,7 +419,7 @@ def p5():
 def p6():
     pg = "P6"
     top = 'CALCULATE ( MAXX ( TOPN ( 1, VALUES ( fact_finding[Item] ), [Findings] ), fact_finding[Item] ), fact_finding[Kind] = "Would help most" )'
-    v = header(pg, '"Coaches rank " & ' + top + ' & " as what would help most"', SUB)
+    v = header(pg, '"Coaches rank " & ' + top + ' & " as what would help most"')
     v.append(ch("help1", "clusteredBarChart", 24, Y0, 400, 444, column("fact_finding", "Item"), [m("Findings", "Times ranked first")], pg,
                 "Would help most", "Rank 1 at each visit", "Bar chart of the item ranked first as what would help most.", colors=[GOLD],
                 sort=by_measure(E, "Findings"), filters=[cat_filter("fHelp1", "fact_finding", "Kind", ["Would help most"])]))
@@ -390,7 +434,7 @@ def p6():
 
 def p7():
     pg = "P7"
-    v = header(pg, '"Tadika enrolment " & ' + n0("Enrolled") + ' & " at the latest month; attendance " & ' + pct("Attendance") + ' & ", parent pulse " & FORMAT ( [Parent Pulse], "0.00" )', SUB)
+    v = header(pg, '"Tadika enrolment " & ' + n0("Enrolled") + ' & " at the latest month; attendance " & ' + pct("Attendance") + ' & ", parent pulse " & FORMAT ( [Parent Pulse], "0.00" )')
     v.append(ch("enrol", "lineChart", 24, Y0, 760, 280, column("dim_date", "MonthStart", "Month"), [m("Enrolled")], pg,
                 "Tadika enrolment by region, monthly", "January intake; December drop as six-year-olds leave", "Line chart of tadika enrolment by region and month.",
                 series=column("dim_centre", "Region"), legend=True, labels=False, value_axis=True, sort=by_column("dim_date", "MonthStart")))
@@ -409,7 +453,7 @@ def p7():
 
 def p8():
     pg = "P8"
-    v = header(pg, '"The risk model ranks the held-out quarter at AUC " & FORMAT ( [Model AUC], "0.00" ) & " (baseline " & FORMAT ( [Baseline AUC], "0.00" ) & "); visit priority uses the " & LOWER ( [Priority Source] )', SUB)
+    v = header(pg, '"The risk model ranks the held-out quarter at AUC " & FORMAT ( [Model AUC], "0.00" ) & " (baseline " & FORMAT ( [Baseline AUC], "0.00" ) & "); visit priority uses the " & LOWER ( [Priority Source] )')
     v.append(card("kpi_p8", 24, Y0, 1232, 92, ["Model AUC", "Baseline AUC", "Model Top 10 Precision", "Baseline Top 10 Precision", "High Risk Centres"],
                   "Risk model against the baseline on the held-out quarter, and centres in the high risk band."))
     v.append(tbl("priority", 24, Y0 + 104, 1232, 458, [column("dim_centre", "CentreName", "Centre"), column("dim_centre", "CoachName", "Coach"),
@@ -442,7 +486,9 @@ GUIDE = [("How to read this report", 12, INK, True, False),
 
 
 def p9():
-    v = header("P9", '"Report guide and data dictionary"', '"What each page answers, how each number is calculated, and who sees what"', slicers=False)
+    v = header("P9", None, slicers=False)
+    for vis, txt in ((v[0], "Report guide and data dictionary"), (v[1], "What each page answers, how each number is calculated, and who sees what")):
+        vis["visual"]["visualContainerObjects"]["title"][0]["properties"]["text"] = s(txt)   # fixed text
     v.append(textbox("guide_text", P(24, Y0, 1232, 562, *nz()), GUIDE, panel=True, accent="#D9DCE1"))
     return v + footer()
 
@@ -486,6 +532,7 @@ def write_model(out):
          "/// Direct Lake binding to LH_SarangRiang via OneLake (Lakehouse without schemas; shape from P43).\n"
          "expression 'DirectLake - LH_SarangRiang' =\n\t\tlet\n\t\t    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/%s/%s\", [HierarchicalNavigation=true])\n"
          "\t\tin\n\t\t    Source\n\n" % (WS, LH))
+    crlf(os.path.join(d, "functions.tmdl"), fn_block())
     tables = list(COLS) + ["_measures"]
     for t, cols in COLS.items():
         out_t = ["/// %s" % TDESC[t], "table %s" % tq(t)]
@@ -587,5 +634,5 @@ if __name__ == "__main__":
     pages = [(pid, disp, BUILDERS[pid]()) for pid, disp in PAGES]
     nm, nr, nt = write_model(out_root)
     np_, nv = write_report(out_root, pages)
-    print("[scan] model: %d tables, %d relationships, %d measures (%d text); report: %d pages, %d visuals" % (nt, nr, nm, len(TEXT), np_, nv))
+    print("[scan] model: %d tables, %d relationships, %d measures (%d text), %d functions; report: %d pages, %d visuals" % (nt, nr, nm, len(TEXT), len(FUNCTIONS), np_, nv))
     print("VERDICT BUILD_BI_OK")

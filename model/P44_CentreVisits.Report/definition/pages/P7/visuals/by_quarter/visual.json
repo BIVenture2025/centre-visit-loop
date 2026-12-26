@@ -332,13 +332,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P7 by_quarter"
+                "Literal": {
+                  "Value": "'Support and outcomes by quarter'"
                 }
               }
             },
@@ -389,13 +384,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P7 by_quarter"
+                "Literal": {
+                  "Value": "'Calendar quarters; the last quarter runs to the as-of date'"
                 }
               }
             },

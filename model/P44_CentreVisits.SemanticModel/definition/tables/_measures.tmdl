@@ -8,11 +8,13 @@ table _measures
 		displayFolder: Core
 		lineageTag: dbbd1fdc-9b10-5787-bcff-779fb4935a6c
 
+	/// Number of centres.
 	measure Centres = COUNTROWS ( dim_centre )
 		formatString: #,0
 		displayFolder: Core
 		lineageTag: 592a8434-a821-5243-94d6-5e60e86a0658
 
+	/// Visits submitted.
 	measure Visits = COUNTROWS ( fact_visit )
 		formatString: #,0
 		displayFolder: Visits
@@ -24,6 +26,7 @@ table _measures
 		displayFolder: Visits
 		lineageTag: 9d5016d1-3fb6-51e8-931f-abb485b19502
 
+	/// Average visit score, 0 to 100.
 	measure 'Avg Visit Score' = AVERAGE ( fact_visit[VisitScore] )
 		formatString: 0.0
 		displayFolder: Visits
@@ -47,11 +50,13 @@ table _measures
 		displayFolder: Coverage
 		lineageTag: f68ce36a-7685-51b0-9316-d2db02c14f42
 
+	/// Due plans with a visit made.
 	measure 'Plans Done' = CALCULATE ( [Plans Due], fact_plan[Status] = "Done" )
 		formatString: #,0
 		displayFolder: Coverage
 		lineageTag: 7bc4ce49-b819-5bac-852b-3d715a62315f
 
+	/// Due plans with no visit made.
 	measure 'Plans Missed' = CALCULATE ( [Plans Due], fact_plan[Status] = "Missed" )
 		formatString: #,0
 		displayFolder: Coverage
@@ -64,52 +69,41 @@ table _measures
 		lineageTag: 5c3709fe-5b47-5354-a1c1-1a27badfa5cf
 
 	/// Average over rated centres of the last three visit scores, at the latest month in context.
-	measure 'Health Index' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    CALCULATE ( AVERAGE ( fact_centre_month[HealthIndex] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )
+	measure 'Health Index' = Local.AtLatestMonth ( AVERAGE ( fact_centre_month[HealthIndex] ), 0 )
 		formatString: 0.0
 		displayFolder: Health
 		lineageTag: 45fa5d34-08b3-5962-beba-93c554e539b1
 
-	measure 'Health Index 3m Ago' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    CALCULATE ( AVERAGE ( fact_centre_month[HealthIndex] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = EDATE ( _m, -3 ) )
+	/// Health index three months before the latest month in context.
+	measure 'Health Index 3m Ago' = Local.AtLatestMonth ( AVERAGE ( fact_centre_month[HealthIndex] ), 3 )  -- allowed: the three months are in the name
 		formatString: 0.0
 		displayFolder: Health
 		lineageTag: 0c5def55-ad96-5974-bf9a-a0f34c70bdb8
 
-	/// Change over three months.
+	/// Change in the health index over three months; blank unless both values exist.
 	measure 'Health Index Change' =
-			VAR _now = [Health Index]
-			VAR _then = [Health Index 3m Ago]
-			RETURN
-			    IF ( NOT ISBLANK ( _now ) && NOT ISBLANK ( _then ), _now - _then )
+			VAR IndexNow = [Health Index]
+			VAR IndexThen = [Health Index 3m Ago]
+			VAR Result = IF ( NOT ISBLANK ( IndexNow ) && NOT ISBLANK ( IndexThen ), IndexNow - IndexThen )
+			RETURN Result
 		formatString: +0.0;-0.0;0.0
 		displayFolder: Health
 		lineageTag: 58ad98c5-1493-5468-a9b9-952dc7c83dd4
 
-	measure 'Champion Centres' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Champion" ), 0 )
+	/// Centres in the Champion tier (health index 70 and over) at the latest month in context.
+	measure 'Champion Centres' = Local.CentresInTier ( "Champion" )
 		formatString: #,0
 		displayFolder: Health
 		lineageTag: 0a990c79-2c79-5c14-a39d-7aadabfd7f2f
 
-	measure 'Developing Centres' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Developing" ), 0 )
+	/// Centres in the Developing tier (health index 50 to 69) at the latest month in context.
+	measure 'Developing Centres' = Local.CentresInTier ( "Developing" )
 		formatString: #,0
 		displayFolder: Health
 		lineageTag: 29618215-6aa1-542a-9baf-d36a8950ec2e
 
-	measure 'Critical Centres' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    COALESCE ( CALCULATE ( COUNTROWS ( fact_centre_month ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m, fact_centre_month[Tier] = "Critical" ), 0 )
+	/// Centres in the Critical tier (health index under 50) at the latest month in context.
+	measure 'Critical Centres' = Local.CentresInTier ( "Critical" )
 		formatString: #,0
 		displayFolder: Health
 		lineageTag: 2747bdf3-e1d5-5555-ae82-ad473569edd5
@@ -120,13 +114,16 @@ table _measures
 		displayFolder: Health
 		lineageTag: 20da0118-8d98-5867-bcf2-8c66c80fb0bd
 
+	/// Tier of a single centre at the latest month in context; blank for a group of centres.
 	measure 'Tier Now' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ) )
-			RETURN
-			    IF ( HASONEVALUE ( dim_centre[CentreCode] ), CALCULATE ( SELECTEDVALUE ( fact_centre_month[Tier] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m ) )
+			IF (
+			    HASONEVALUE ( dim_centre[CentreCode] ),
+			    Local.AtLatestMonth ( SELECTEDVALUE ( fact_centre_month[Tier] ), 0 )
+			)
 		displayFolder: Health
 		lineageTag: de1ef1f3-c63f-5b85-83da-627e08372ab8
 
+	/// Actions raised from visit findings.
 	measure 'Actions Raised' = COUNTROWS ( fact_action )
 		formatString: #,0
 		displayFolder: Actions
@@ -150,11 +147,13 @@ table _measures
 		displayFolder: Actions
 		lineageTag: 3295fd78-1b27-580f-9145-68240696409b
 
+	/// Open actions passed up because they were not done by 7 days after the due date.
 	measure 'Escalated Open Actions' = CALCULATE ( [Actions Raised], fact_action[IsOpen] = 1, fact_action[EscalatedFlag] = 1 )
 		formatString: #,0
 		displayFolder: Actions
 		lineageTag: e16c5902-5942-5d4f-a4b6-f22289b78d71
 
+	/// Actions checked fixed at a visit.
 	measure 'Actions Fixed' = CALCULATE ( [Actions Raised], fact_action[Status] = "Fixed" )
 		formatString: #,0
 		displayFolder: Actions
@@ -186,21 +185,33 @@ table _measures
 
 	/// Tadika children enrolled at the latest month with data in context.
 	measure Enrolled =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[Enrolled] ) )
-			RETURN
-			    CALCULATE ( SUM ( fact_centre_month[Enrolled] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )
+			VAR LatestMonth = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[Enrolled] ) )
+			VAR Result =
+			    CALCULATE (
+			        SUM ( fact_centre_month[Enrolled] ),
+			        REMOVEFILTERS ( dim_date ),
+			        fact_centre_month[MonthStart] = LatestMonth
+			    )
+			RETURN Result
 		formatString: #,0
 		displayFolder: Outcomes
 		lineageTag: b4195f6e-5b2a-59ad-b389-310eebac9c06
 
+	/// Taska children (under 4) enrolled at the latest month with data in context.
 	measure 'Enrolled Taska' =
-			VAR _m = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[EnrolledTaska] ) )
-			RETURN
-			    CALCULATE ( SUM ( fact_centre_month[EnrolledTaska] ), REMOVEFILTERS ( dim_date ), fact_centre_month[MonthStart] = _m )
+			VAR LatestMonth = CALCULATE ( MAX ( fact_centre_month[MonthStart] ), NOT ISBLANK ( fact_centre_month[EnrolledTaska] ) )
+			VAR Result =
+			    CALCULATE (
+			        SUM ( fact_centre_month[EnrolledTaska] ),
+			        REMOVEFILTERS ( dim_date ),
+			        fact_centre_month[MonthStart] = LatestMonth
+			    )
+			RETURN Result
 		formatString: #,0
 		displayFolder: Outcomes
 		lineageTag: 0cca8c4e-cb42-5bd3-8e49-03a715d0e8b4
 
+	/// Average attendance rate across centres and months.
 	measure Attendance = AVERAGE ( fact_centre_month[AttendanceRate] )
 		formatString: 0.0%
 		displayFolder: Outcomes
@@ -212,11 +223,13 @@ table _measures
 		displayFolder: Outcomes
 		lineageTag: ab0a7bcd-2b06-57fd-ae92-12722187ef97
 
+	/// Average visits per centre in a calendar quarter.
 	measure 'Visits per Centre in Quarter' = AVERAGE ( fact_centre_quarter[VisitsInQuarter] )
 		formatString: 0.0
 		displayFolder: Outcomes
 		lineageTag: c406ab64-934a-580b-869f-0a8ea23926b6
 
+	/// Average change in tadika enrolment per centre over a calendar quarter.
 	measure 'Enrolment Change in Quarter' = AVERAGE ( fact_centre_quarter[EnrolChangePct] )
 		formatString: +0.0%;-0.0%;0.0%
 		displayFolder: Outcomes
@@ -240,37 +253,44 @@ table _measures
 		displayFolder: Risk
 		lineageTag: a3b2c477-ed10-51d9-a2ff-20072c3f0779
 
+	/// Place in the coach's visit order; 1 is visit first.
 	measure 'Priority Rank' = MIN ( gold_centre_score[PriorityRank] )
 		formatString: 0
 		displayFolder: Risk
 		lineageTag: 5941084a-d19a-5779-ac5c-e29aef126538
 
+	/// Average risk score used for the visit priority, 0 to 1.
 	measure 'Risk Score' = AVERAGE ( gold_centre_score[RiskScore] )
 		formatString: 0.00
 		displayFolder: Risk
 		lineageTag: 97db622e-fc52-5640-9c50-7e491293d9ac
 
+	/// Centres in the High risk band.
 	measure 'High Risk Centres' = COALESCE ( CALCULATE ( COUNTROWS ( gold_centre_score ), gold_centre_score[RiskBand] = "High" ), 0 )
 		formatString: #,0
 		displayFolder: Risk
 		lineageTag: f55c89f9-961d-5761-accc-7a8943536420
 
-	measure 'Model AUC' = CALCULATE ( MAX ( gold_model_eval[Model] ), gold_model_eval[Metric] = "AUC (held-out quarter)" )
+	/// Risk model's AUC on the held-out quarter: 0.5 is chance, 1 is perfect ranking.
+	measure 'Model AUC' = Local.ModelMetric ( gold_model_eval[Model], "AUC (held-out quarter)" )
 		formatString: 0.00
 		displayFolder: Risk
 		lineageTag: ac796e57-2507-5c85-a46b-d4c567bff05c
 
-	measure 'Baseline AUC' = CALCULATE ( MAX ( gold_model_eval[Baseline] ), gold_model_eval[Metric] = "AUC (held-out quarter)" )
+	/// AUC of the baseline (a centre that slipped this quarter slips next) on the held-out quarter.
+	measure 'Baseline AUC' = Local.ModelMetric ( gold_model_eval[Baseline], "AUC (held-out quarter)" )
 		formatString: 0.00
 		displayFolder: Risk
 		lineageTag: 0016c81a-4a0c-53f2-a728-218b9d312329
 
-	measure 'Model Top 10 Precision' = CALCULATE ( MAX ( gold_model_eval[Model] ), gold_model_eval[Metric] = "Precision in top 10" )
+	/// Share of the model's ten riskiest centres that did slip in the held-out quarter.
+	measure 'Model Top 10 Precision' = Local.ModelMetric ( gold_model_eval[Model], "Precision in top 10" )
 		formatString: 0%
 		displayFolder: Risk
 		lineageTag: 7082c819-e6f9-5371-a7a8-ade40ffdaf6c
 
-	measure 'Baseline Top 10 Precision' = CALCULATE ( MAX ( gold_model_eval[Baseline] ), gold_model_eval[Metric] = "Precision in top 10" )
+	/// Share of the baseline's ten riskiest centres that did slip in the held-out quarter.
+	measure 'Baseline Top 10 Precision' = Local.ModelMetric ( gold_model_eval[Baseline], "Precision in top 10" )
 		formatString: 0%
 		displayFolder: Risk
 		lineageTag: 8e68ed73-4d74-5064-a2b9-03e84386a294
@@ -280,55 +300,11 @@ table _measures
 		displayFolder: Risk
 		lineageTag: 58310697-934e-581f-9a19-57a4e37def12
 
+	/// Earliest date the next visit is due.
 	measure 'Next Visit Due' = MIN ( gold_centre_score[NextVisitDue] )
 		formatString: d mmm yyyy
 		displayFolder: Risk
 		lineageTag: d8783464-f289-53ee-8b3b-a549e21b4de7
-
-	measure 'PS P1' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: b50740fb-69be-541b-9ceb-cf3142bd22f9
-
-	measure 'PS P2' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 8f514a20-543f-550b-9c64-857324a6507e
-
-	measure 'PS P3' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 0416b540-4856-58bd-af26-42a2939196f4
-
-	measure 'PS P4' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 5a6b78a6-a4d5-5a50-8a51-e3399c4ff0d8
-
-	measure 'PS P5' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 36861e00-063e-59b6-b63d-f5e3e850f2e2
-
-	measure 'PS P6' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: f89c58e3-88c8-5ed3-b34b-ca8c38536584
-
-	measure 'PS P7' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 1c92f610-b4d7-5f56-867c-fe86fde2fad6
-
-	measure 'PS P8' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
-		isHidden
-		displayFolder: Report text
-		lineageTag: 2a01a1b2-dc8f-5761-8a3c-a1445445556e
-
-	measure 'PS P9' = "What each page answers, how each number is calculated, and who sees what"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 167fc3e6-24c3-5378-b945-87920301433d
 
 	measure 'PT P1' = "Visits done as planned: " & FORMAT ( [Coverage %], "0.0%" ) & ". " & FORMAT ( [Critical Centres], "#,0" ) & " centres are Critical, " & FORMAT ( [Overdue Actions], "#,0" ) & " actions are overdue"
 		isHidden
@@ -370,245 +346,20 @@ table _measures
 		displayFolder: Report text
 		lineageTag: f97fe70f-4a13-5203-b87f-2c4092f727b9
 
-	measure 'PT P9' = "Report guide and data dictionary"
+	measure 'Page Subtitle' = IF ( ISFILTERED ( dim_centre[Region] ), CONCATENATEX ( VALUES ( dim_centre[Region] ), dim_centre[Region], ", " ), "All regions" ) & " | data to " & FORMAT ( [As Of], "d mmm yyyy" )
 		isHidden
 		displayFolder: Report text
-		lineageTag: 83e7034d-a679-5e2b-82df-c5a8fee97f2d
+		lineageTag: 0d599287-c8ba-5e58-993c-2208fc893db3
 
 	measure 'Text Disclaimer' = "Synthetic data: Sarang Riang Early Years, its centres, coaches and principals are fictional. No child or parent records; children appear only as centre counts. Data to " & FORMAT ( [As Of], "d mmm yyyy" ) & "."
 		isHidden
 		displayFolder: Report text
 		lineageTag: 4bb9fb58-f0c8-5682-ba47-e7e9d43dc0b0
 
-	measure 'VS P1 hi_trend' = "Average of the last three visit scores, rated centres"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 6a096663-1733-553f-9c45-9dee20efbc54
-
-	measure 'VS P1 tier_mix' = "Tier from the health index at the month end"
-		isHidden
-		displayFolder: Report text
-		lineageTag: b5e0f989-1f5e-54e6-8cf8-ab6562f761b5
-
-	measure 'VS P1 watch' = "Top 8 by visit priority"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 85cbfe0e-1cea-55ea-9fe2-6a943fac06d6
-
-	measure 'VS P2 by_coach' = "Lowest first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 38ab1877-0165-5a62-ace7-ccf17da91c77
-
-	measure 'VS P2 done_missed' = "Plans due on or before the as-of date"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 0a2c0e04-fa1c-5e74-9e9b-614ef74498ac
-
-	measure 'VS P2 missed' = "Newest first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 84012239-bbed-53f4-8def-0dc890fb4613
-
-	measure 'VS P3 centres' = "Sorted by the change, falling first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: d5ca2782-276f-5d9b-98bc-ba88038ac57c
-
-	measure 'VS P3 hi_region' = "Average of the last three visit scores"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 15cc00fb-afe7-59b7-81bf-9667ec8302b1
-
-	measure 'VS P3 tier_now' = "Champion 70+, Developing 50 to 69, Critical under 50"
-		isHidden
-		displayFolder: Report text
-		lineageTag: c893db62-ac27-552a-8c03-97522ac37178
-
-	measure 'VS P4 age' = "Days since raised"
-		isHidden
-		displayFolder: Report text
-		lineageTag: a0611340-d64e-55b0-bf3e-4073f7a8aa52
-
-	measure 'VS P4 days_cat' = "Raised to checked fixed at a visit"
-		isHidden
-		displayFolder: Report text
-		lineageTag: fb067ab0-98a4-50c4-9904-1d673f6e67a4
-
-	measure 'VS P4 held_cat' = "Not raised again at the centre within 90 days"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 2510012f-be31-5b4e-9530-8db3fc6e5bbc
-
-	measure 'VS P4 overdue' = "Oldest due date first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: c09a9fde-92b9-51c0-8961-26e71bb8513d
-
-	measure 'VS P5 coach_mx' = "Index and change are for the coach's own centres"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 0fef6ad3-17fb-53c2-9e30-5e8921ded927
-
-	measure 'VS P5 esc' = "Not done by 7 days after the due date"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 6f1449d7-ab5e-527f-af1d-d66b2af7efb1
-
-	measure 'VS P6 didnt' = "Each one raises an action"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 58d11812-d656-5b9b-9f27-87fc7922a90e
-
-	measure 'VS P6 help1' = "Rank 1 at each visit"
-		isHidden
-		displayFolder: Report text
-		lineageTag: c1479c09-857f-5853-b637-35e5a4812f6c
-
-	measure 'VS P6 worked' = "As the coach reported it"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 96ad4326-d8e5-57c1-b831-380795b30535
-
-	measure 'VS P7 attend' = "Average across centres"
-		isHidden
-		displayFolder: Report text
-		lineageTag: b3ca7d82-e1e8-50c9-ab6f-29761751941b
-
-	measure 'VS P7 by_quarter' = "Calendar quarters; the last quarter runs to the as-of date"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 94bfe95e-1c26-5960-9f5f-aa1f49befb41
-
-	measure 'VS P7 enrol' = "January intake; December drop as six-year-olds leave"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 1cd8abae-b9e4-5025-b71c-63073789bbd2
-
-	measure 'VS P7 pulse' = "Parent survey, 1 to 5"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 42c2a615-2629-591a-8a59-7df412677c75
-
-	measure 'VS P8 priority' = "Priority = 50 x risk + 30 x visit lateness + 20 x overdue actions; rank 1 = visit first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 9163bc7b-bdfc-5afb-bf5b-d4003376fa91
-
-	measure 'VT P1 hi_trend' = "Health index by month"
-		isHidden
-		displayFolder: Report text
-		lineageTag: c4a9dbc7-446f-593c-b506-5cc40c49fdda
-
-	measure 'VT P1 tier_mix' = "Centres by tier, each month"
-		isHidden
-		displayFolder: Report text
-		lineageTag: e23420c8-bbe8-558a-8a10-b8a995bfbcba
-
-	measure 'VT P1 watch' = "Centres to visit first"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 38ed1f85-61dd-51b5-863b-1d51fcf52218
-
-	measure 'VT P2 by_coach' = "Visits done as planned, by coach"
-		isHidden
-		displayFolder: Report text
-		lineageTag: a639e2d8-24cb-5899-a635-73a02e52cc68
-
-	measure 'VT P2 done_missed' = "Planned visits done and missed, by month"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 5904e684-29d0-5fa5-a458-0cd0315585b0
-
-	measure 'VT P2 missed' = "Missed visits"
-		isHidden
-		displayFolder: Report text
-		lineageTag: d563b659-52c5-543a-9887-a5e5ef5fb0f6
-
-	measure 'VT P3 centres' = "Centres: index now, three months ago and the change"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 5bbe0090-e572-55e7-aa6b-1001112e1ec8
-
-	measure 'VT P3 hi_region' = "Health index by region, monthly"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 3d9fa0f2-c0b3-525c-bc99-52c561fb3d17
-
 	measure 'VT P3 tier_now' = "Centres by tier at " & FORMAT ( [As Of], "d mmm yyyy" )
 		isHidden
 		displayFolder: Report text
 		lineageTag: cfc9e5c7-dc13-5db7-a298-3e05ab4b1563
-
-	measure 'VT P4 age' = "Open actions by age"
-		isHidden
-		displayFolder: Report text
-		lineageTag: e7ded5cb-d52f-51e1-8ea7-69510f93c711
-
-	measure 'VT P4 days_cat' = "Days to close, by category"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 251ea314-e989-56c4-b983-9a5de590c82a
-
-	measure 'VT P4 held_cat' = "Fixes that held 90 days, by category"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 72451a00-1ad2-536c-97bb-f59a1f388fc2
-
-	measure 'VT P4 overdue' = "Overdue actions"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 04c2fcc4-24c5-545e-81d7-0a3c0a900d48
-
-	measure 'VT P5 coach_mx' = "Coach view"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 0c22b2b7-bb2b-5561-913c-62dad0011671
-
-	measure 'VT P5 esc' = "Actions escalated, by raising coach"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 0d9edb9b-aec6-5abf-97bb-34166ec5f2e4
-
-	measure 'VT P6 didnt' = "What did not work"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 853952a9-e83c-53df-aaa3-348a80ae5171
-
-	measure 'VT P6 help1' = "Would help most"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 082c9a19-7efe-5381-b2ec-79b7670b8233
-
-	measure 'VT P6 worked' = "What worked"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 5f6f4ae7-382d-5471-b12f-14e096d90a2f
-
-	measure 'VT P7 attend' = "Attendance by month"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 1487017c-ca01-568e-b8da-2964d8ba3f7c
-
-	measure 'VT P7 by_quarter' = "Support and outcomes by quarter"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 71cf57a0-f59a-51dd-87f9-aaf9dff31d1c
-
-	measure 'VT P7 enrol' = "Tadika enrolment by region, monthly"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 477230a6-695b-5f7f-b739-da6534168525
-
-	measure 'VT P7 pulse' = "Parent pulse by month"
-		isHidden
-		displayFolder: Report text
-		lineageTag: 26fc10b8-d60f-5b88-b466-86433134f5e1
-
-	measure 'VT P8 priority' = "Visit priority by centre"
-		isHidden
-		displayFolder: Report text
-		lineageTag: a1505b45-6dfc-50f4-9848-8d463d28e316
 
 	column AsOf
 		dataType: dateTime

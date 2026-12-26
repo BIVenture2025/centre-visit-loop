@@ -302,13 +302,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P1 tier_mix"
+                "Literal": {
+                  "Value": "'Centres by tier, each month'"
                 }
               }
             },
@@ -359,13 +354,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P1 tier_mix"
+                "Literal": {
+                  "Value": "'Tier from the health index at the month end'"
                 }
               }
             },

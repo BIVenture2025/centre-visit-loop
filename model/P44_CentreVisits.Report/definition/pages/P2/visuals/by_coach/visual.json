@@ -292,13 +292,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P2 by_coach"
+                "Literal": {
+                  "Value": "'Visits done as planned, by coach'"
                 }
               }
             },
@@ -349,13 +344,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P2 by_coach"
+                "Literal": {
+                  "Value": "'Lowest first'"
                 }
               }
             },

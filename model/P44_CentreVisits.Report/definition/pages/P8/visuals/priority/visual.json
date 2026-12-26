@@ -364,13 +364,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P8 priority"
+                "Literal": {
+                  "Value": "'Visit priority by centre'"
                 }
               }
             },
@@ -421,13 +416,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P8 priority"
+                "Literal": {
+                  "Value": "'Priority = 50 x risk + 30 x visit lateness + 20 x overdue actions; rank 1 = visit first'"
                 }
               }
             },

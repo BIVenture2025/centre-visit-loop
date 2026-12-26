@@ -363,13 +363,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P3 centres"
+                "Literal": {
+                  "Value": "'Centres: index now, three months ago and the change'"
                 }
               }
             },
@@ -420,13 +415,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P3 centres"
+                "Literal": {
+                  "Value": "'Sorted by the change, falling first'"
                 }
               }
             },

@@ -65,13 +65,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "PS P9"
+                "Literal": {
+                  "Value": "'What each page answers, how each number is calculated, and who sees what'"
                 }
               }
             },

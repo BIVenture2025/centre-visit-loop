@@ -293,13 +293,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P7 attend"
+                "Literal": {
+                  "Value": "'Attendance by month'"
                 }
               }
             },
@@ -350,13 +345,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P7 attend"
+                "Literal": {
+                  "Value": "'Average across centres'"
                 }
               }
             },

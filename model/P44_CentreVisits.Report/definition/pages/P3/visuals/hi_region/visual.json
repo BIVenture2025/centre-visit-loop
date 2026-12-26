@@ -319,13 +319,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VT P3 hi_region"
+                "Literal": {
+                  "Value": "'Health index by region, monthly'"
                 }
               }
             },
@@ -376,13 +371,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_measures"
-                    }
-                  },
-                  "Property": "VS P3 hi_region"
+                "Literal": {
+                  "Value": "'Average of the last three visit scores'"
                 }
               }
             },

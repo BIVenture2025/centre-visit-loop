@@ -28,7 +28,7 @@ Built 12 and 13 December 2026; phone layout fixed and published 26 December 2026
 | 19 | Centre risk model beside a baseline | Built, not used | Held-out AUC 0.505 against 0.480 for the baseline, under the 0.60 floor set before the test. The priority uses the stated rule instead |
 | 20 | Visit priority and write-back | Built | 64 of 64 centre scores written back to Dataverse |
 | 21 | Nightly pipeline | Built | 13 of 13 scheduled runs completed, 14 to 26 December, each in under 7 minutes |
-| 22 | Direct Lake model with row-level security | Built | 13 tables, 17 relationships, 112 measures; 29 of 29 facts returned by the model |
+| 22 | Direct Lake model with row-level security | Built | 13 tables, 17 relationships, 58 measures and 3 reusable functions; 29 of 29 facts returned by the model. Tidied on 26 December from 112 measures: 260,522 values compared before and after, none different |
 | 23 | Report, 9 pages | Built | 81 visuals; validator and official CLI 0 errors; all 9 pages captured and looked at |
 | 24 | Solution package | Built, not published | Validator 0 errors. The zip carries the address of the environment it came from, so the repository ships the source and the export script |
 | 25 | Publish | Built | This repository, the rebuild guide and the portfolio card |
