@@ -1,0 +1,79 @@
+{
+ "nav": {
+  "srv_centre": {
+   "srv_coach": {
+    "nav": "srv_Coach",
+    "target": "srv_teammember"
+   }
+  },
+  "srv_visitplan": {
+   "srv_centre": {
+    "nav": "srv_Centre",
+    "target": "srv_centre"
+   },
+   "srv_coach": {
+    "nav": "srv_Coach",
+    "target": "srv_teammember"
+   }
+  },
+  "srv_visit": {
+   "srv_centre": {
+    "nav": "srv_Centre",
+    "target": "srv_centre"
+   },
+   "srv_coach": {
+    "nav": "srv_Coach",
+    "target": "srv_teammember"
+   },
+   "srv_plan": {
+    "nav": "srv_Plan",
+    "target": "srv_visitplan"
+   },
+   "srv_photoid": {
+    "nav": "srv_photoid_imagedescriptor",
+    "target": "imagedescriptor"
+   }
+  },
+  "srv_action": {
+   "srv_centre": {
+    "nav": "srv_Centre",
+    "target": "srv_centre"
+   },
+   "srv_visit": {
+    "nav": "srv_Visit",
+    "target": "srv_visit"
+   },
+   "srv_coach": {
+    "nav": "srv_Coach",
+    "target": "srv_teammember"
+   },
+   "srv_rule": {
+    "nav": "srv_Rule",
+    "target": "srv_actionrule"
+   },
+   "srv_verifiedvisit": {
+    "nav": "srv_VerifiedVisit",
+    "target": "srv_visit"
+   },
+   "srv_assignedto": {
+    "nav": "srv_AssignedTo",
+    "target": "srv_teammember"
+   }
+  },
+  "srv_centrescore": {
+   "srv_centre": {
+    "nav": "srv_Centre",
+    "target": "srv_centre"
+   }
+  }
+ },
+ "sets": {
+  "srv_teammember": "srv_teammembers",
+  "srv_actionrule": "srv_actionrules",
+  "srv_centre": "srv_centres",
+  "srv_visitplan": "srv_visitplans",
+  "srv_visit": "srv_visits",
+  "srv_action": "srv_actions",
+  "srv_centrescore": "srv_centrescores"
+ }
+}

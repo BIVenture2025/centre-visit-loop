@@ -1,0 +1,69 @@
+/// Risk model against the baseline on the held-out quarter.
+table gold_model_eval
+	lineageTag: f62b340a-ec9e-5b6d-8e1f-bf18fcc74188
+
+	column Metric
+		dataType: string
+		lineageTag: ee0d46b1-157e-55de-b066-7638277db455
+		summarizeBy: none
+		sourceColumn: Metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6c9808a8-b128-596a-86c2-847f91d91854
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column Baseline
+		dataType: double
+		formatString: 0.00
+		lineageTag: 6cd45669-6f0c-59e4-8b0b-5152c62cc447
+		summarizeBy: none
+		sourceColumn: Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column TestQuarter
+		dataType: string
+		lineageTag: 03d81326-c838-57ea-b62a-7c7f668b5e34
+		summarizeBy: none
+		sourceColumn: TestQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScoreQuarter
+		dataType: string
+		lineageTag: 11376ca1-3885-586a-970c-76e5059aa990
+		summarizeBy: none
+		sourceColumn: ScoreQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column UsedForPriority
+		dataType: string
+		lineageTag: 86bf0b30-f400-57de-8095-24e0e0622e5f
+		summarizeBy: none
+		sourceColumn: UsedForPriority
+
+		annotation SummarizationSetBy = Automatic
+
+	column MinAuc
+		dataType: double
+		isHidden
+		lineageTag: 54155514-3319-51b5-8513-0c31644f809f
+		summarizeBy: none
+		sourceColumn: MinAuc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_model_eval = entity
+		mode: directLake
+		source
+			entityName: gold_model_eval
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

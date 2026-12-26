@@ -1,0 +1,24 @@
+{
+ "note": "Expected values worked out by hand from the rule in scoring.py (8.75 per readiness or capability point above 1; environment 15, 7.5 or 0; 5 per compliance item). The app formula, scoring.py and the gold notebook must all return these.",
+ "visit_score": [
+  {"id": "V01 all top", "readiness": 5, "capability": 5, "environment": "Good", "passes": 3, "expected": 100.0},
+  {"id": "V02 all bottom", "readiness": 1, "capability": 1, "environment": "Poor", "passes": 0, "expected": 0.0},
+  {"id": "V03 middle", "readiness": 3, "capability": 3, "environment": "Needs work", "passes": 2, "expected": 52.5},
+  {"id": "V04 strong, poor room", "readiness": 4, "capability": 5, "environment": "Poor", "passes": 3, "expected": 76.25},
+  {"id": "V05 champion edge", "readiness": 4, "capability": 4, "environment": "Good", "passes": 1, "expected": 72.5},
+  {"id": "V06 exactly 70", "readiness": 4, "capability": 4, "environment": "Needs work", "passes": 2, "expected": 70.0},
+  {"id": "V07 low readiness", "readiness": 2, "capability": 3, "environment": "Good", "passes": 3, "expected": 56.25},
+  {"id": "V08 critical", "readiness": 2, "capability": 2, "environment": "Needs work", "passes": 1, "expected": 30.0},
+  {"id": "V09 compliance only", "readiness": 1, "capability": 1, "environment": "Good", "passes": 3, "expected": 30.0},
+  {"id": "V10 one failed item", "readiness": 5, "capability": 4, "environment": "Good", "passes": 2, "expected": 86.25}
+ ],
+ "health_index": [
+  {"id": "H01 no visit", "scores_newest_first": [], "expected_index_1dp": null, "expected_tier": "Not rated"},
+  {"id": "H02 one visit", "scores_newest_first": [52.5], "expected_index_1dp": 52.5, "expected_tier": "Developing"},
+  {"id": "H03 exactly 70", "scores_newest_first": [70.0, 72.5, 67.5], "expected_index_1dp": 70.0, "expected_tier": "Champion"},
+  {"id": "H04 just under 70", "scores_newest_first": [70.0, 68.75, 70.0], "expected_index_1dp": 69.6, "expected_tier": "Developing"},
+  {"id": "H05 only last three", "scores_newest_first": [41.25, 30.0, 52.5, 100.0], "expected_index_1dp": 41.3, "expected_tier": "Critical"},
+  {"id": "H06 exactly 50", "scores_newest_first": [50.0, 52.5, 47.5], "expected_index_1dp": 50.0, "expected_tier": "Developing"},
+  {"id": "H07 half up rounding", "scores_newest_first": [76.25, 76.25], "expected_index_1dp": 76.3, "expected_tier": "Champion"}
+ ]
+}

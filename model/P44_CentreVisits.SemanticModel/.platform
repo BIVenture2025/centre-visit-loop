@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "P44_CentreVisits"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eb091c07-ea76-58ef-b44c-d6d43737db08"
+  }
+}

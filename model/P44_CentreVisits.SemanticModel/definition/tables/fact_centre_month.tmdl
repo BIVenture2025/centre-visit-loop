@@ -1,0 +1,206 @@
+/// Centre by month snapshot: health index at month end (December at the as-of date), plans, actions and outcomes.
+table fact_centre_month
+	lineageTag: 3645bad0-97c6-501f-9e41-06b0ab5200f2
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: 92076ac1-017b-5da1-a257-a5c7e89aaee3
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: 013d3382-d6c4-5f04-be99-80568c5fb5db
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		isHidden
+		lineageTag: aba0c70c-af22-5849-b539-5de86ce906ef
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: e6f37562-d450-5d4d-b264-1b5035831c8c
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column HealthIndex
+		dataType: double
+		formatString: 0.0
+		isHidden
+		lineageTag: 4b292e12-ec19-5de4-9234-a378f18327bb
+		summarizeBy: none
+		sourceColumn: HealthIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tier at the month's snapshot.
+	column Tier
+		dataType: string
+		lineageTag: d01a454e-e374-58f1-a552-9b03c671589f
+		summarizeBy: none
+		sourceColumn: Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitsInMonth
+		dataType: int64
+		isHidden
+		lineageTag: b58cebfb-f48d-5531-a3b0-9c277c66d688
+		summarizeBy: none
+		sourceColumn: VisitsInMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlansDue
+		dataType: int64
+		isHidden
+		lineageTag: 66d5ee22-1562-5bd8-b246-7407f205ba4e
+		summarizeBy: none
+		sourceColumn: PlansDue
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlansDone
+		dataType: int64
+		isHidden
+		lineageTag: 20f24e1d-3d34-5e8e-b91e-90a7a1c4d7cb
+		summarizeBy: none
+		sourceColumn: PlansDone
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlansMissed
+		dataType: int64
+		isHidden
+		lineageTag: 04b8d525-9616-529a-bb5c-2949a159f1ad
+		summarizeBy: none
+		sourceColumn: PlansMissed
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenActionsEnd
+		dataType: int64
+		isHidden
+		lineageTag: 210f33de-7dd4-52a2-b999-e133a9d6342f
+		summarizeBy: none
+		sourceColumn: OpenActionsEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverdueActionsEnd
+		dataType: int64
+		isHidden
+		lineageTag: e0c11374-b9c4-5014-b333-debba4f01689
+		summarizeBy: none
+		sourceColumn: OverdueActionsEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column Enrolled
+		dataType: int64
+		isHidden
+		lineageTag: bf17cfce-81ab-5ce7-937e-670ca792520a
+		summarizeBy: none
+		sourceColumn: Enrolled
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrolledTaska
+		dataType: int64
+		isHidden
+		lineageTag: caf51002-2714-5049-8dbc-45ab7dd04ddd
+		summarizeBy: none
+		sourceColumn: EnrolledTaska
+
+		annotation SummarizationSetBy = Automatic
+
+	column CapacityTadika
+		dataType: int64
+		isHidden
+		lineageTag: 40a1284b-1688-5584-99fd-400f92cb187d
+		summarizeBy: none
+		sourceColumn: CapacityTadika
+
+		annotation SummarizationSetBy = Automatic
+
+	column NewEnrolments
+		dataType: int64
+		isHidden
+		lineageTag: a4720312-650e-55ff-a061-3ddf81ac6e68
+		summarizeBy: none
+		sourceColumn: NewEnrolments
+
+		annotation SummarizationSetBy = Automatic
+
+	column Withdrawals
+		dataType: int64
+		isHidden
+		lineageTag: 95aad75b-6d10-5485-a081-75a81fb8abd4
+		summarizeBy: none
+		sourceColumn: Withdrawals
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendanceRate
+		dataType: double
+		isHidden
+		lineageTag: 3ab36787-9dca-50fb-aeaf-4c27e7dcf702
+		summarizeBy: none
+		sourceColumn: AttendanceRate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ParentPulse
+		dataType: double
+		isHidden
+		lineageTag: f690cc14-38ee-5b96-b1dd-072a90d0d348
+		summarizeBy: none
+		sourceColumn: ParentPulse
+
+		annotation SummarizationSetBy = Automatic
+
+	column PulseResponses
+		dataType: int64
+		isHidden
+		lineageTag: 37ff1e18-d9c4-566b-ba6c-b29545c329cb
+		summarizeBy: none
+		sourceColumn: PulseResponses
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeeCollectionRate
+		dataType: double
+		isHidden
+		lineageTag: f988666e-f3db-549d-8c17-5aca85491f0c
+		summarizeBy: none
+		sourceColumn: FeeCollectionRate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_centre_month = entity
+		mode: directLake
+		source
+			entityName: fact_centre_month
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

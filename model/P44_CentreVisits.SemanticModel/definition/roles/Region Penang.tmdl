@@ -1,0 +1,6 @@
+/// Sees the centres of Penang only.
+role 'Region Penang'
+	modelPermission: read
+
+	tablePermission dim_centre = dim_centre[Region] = "Penang"
+

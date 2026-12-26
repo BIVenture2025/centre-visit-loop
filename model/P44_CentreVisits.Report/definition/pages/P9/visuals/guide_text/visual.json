@@ -1,0 +1,233 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.11.0/schema.json",
+  "name": "guide_text",
+  "position": {
+    "x": 24,
+    "y": 118,
+    "z": 46,
+    "height": 562,
+    "width": 1232,
+    "tabOrder": 46
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How to read this report",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#16181D",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Overview: health, coverage and actions at a glance. Coverage: planned visits done and missed. Centre health: the health index by region and centre. Actions: what was raised, how long it took, whether it held. Coaches: each coach's coverage, fixes and escalations. What would help: the survey's rankings. Outcomes: enrolment, attendance and parent pulse. Risk and next visits: the risk model against its baseline, and where to go first.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Definitions",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#16181D",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Visit score (0 to 100) = 35% centre readiness + 35% teacher capability + 15% learning environment + 15% compliance (three yes or no items from the company's own checklist). Health index = average of the centre's last three visit scores. Tiers: Champion 70 and over, Developing 50 to 69, Critical under 50, Not rated with no visit.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Visit frequency by tier: Champion every 8 weeks, Developing every 4, Critical every 2, Not rated every 4. Coverage = done / (done + missed) for plans on or before the as-of date.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Actions: due 7 days after the visit for compliance, 14 for the learning environment, 30 for a coaching plan, 21 otherwise. Done = the centre reported it done; Fixed = the coach checked it at the next visit. Escalated = not done by 7 days after the due date. Fix held = not raised again at the centre within 90 days.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Quarter: a calendar quarter (2026 Q2 = April to June), not a school term. Slip: next quarter the centre drops a tier or its tadika enrolment falls 5% or more. The risk model (logistic regression) is compared with a baseline (a centre that slipped this quarter slips next) on a held-out quarter; it drives the visit priority only at AUC 0.60 or more and when it beats the baseline. Otherwise the rule (70 - index) / 30 does.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Terms: tadika = preschool for ages 4 to 6; taska = childcare for children under 4; KP2026 = the national preschool curriculum from January 2026.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Security: one row-level role per region, plus All regions. All names and figures are synthetic; there is no child or parent record.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#4B5260"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D9DCE1'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14L"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14L"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10L"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

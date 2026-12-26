@@ -1,0 +1,4 @@
+/// Head office and trainers: every region.
+role 'All regions'
+	modelPermission: read
+

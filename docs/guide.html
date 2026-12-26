@@ -1,0 +1,266 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centre visit loop: rebuild guide</title>
+<meta name="description" content="Rebuild a centre visit loop on Power Apps, Power Automate, Dataverse, Microsoft Fabric and Power BI: plan, visit, survey, act, verify, score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--paper:#EFEAE0;--paper2:#E5DED1;--paper3:#F7F4EE;--white:#FCFAF7;
+ --ink:#16191E;--ink2:#2A3038;--ink3:#5C6470;--slate:#5C6E7C;--slate2:#8A9AA6;
+ --verm:#D8452C;--amber:#E5A94E;--sage:#7C8B7A;--line:rgba(22,25,30,.13);
+ --line2:rgba(22,25,30,.07);--serif:"Fraunces",Palatino,Georgia,serif;
+ --sans:"Inter","Segoe UI",-apple-system,Helvetica,Arial,sans-serif;
+ --mono:"SFMono-Regular",Consolas,Menlo,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16.5px;
+ line-height:1.68;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;line-height:1.14}
+a{color:var(--verm);text-decoration:none}a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.86em;background:var(--paper2);padding:.12em .38em;border-radius:3px}
+.shell{display:grid;grid-template-columns:268px 1fr;max-width:1340px;margin:0 auto}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;padding:30px 20px 40px;
+ border-right:1px solid var(--line)}
+.main{padding:44px 56px 120px;min-width:0}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;
+ border-right:0;border-bottom:1px solid var(--line)}.main{padding:26px 18px 70px}}
+.brand{font-family:var(--serif);font-size:19px;line-height:1.2}
+.brand small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.17em;
+ text-transform:uppercase;color:var(--slate2);margin-bottom:7px}
+.prog{margin:18px 0 20px}
+.progbar{height:5px;background:var(--paper2);border-radius:3px;overflow:hidden}
+.progfill{height:100%;width:0;background:var(--verm);transition:width .35s}
+.progtxt{font-size:11.5px;color:var(--ink3);margin-top:7px}
+.nav a{display:block;padding:6px 10px;border-radius:5px;font-size:13.5px;color:var(--ink2);
+ border-left:2px solid transparent}
+.nav a:hover{background:var(--paper3);text-decoration:none}
+.nav a.on{background:var(--white);border-left-color:var(--verm);font-weight:600;color:var(--ink)}
+.nav .grp{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--slate2);
+ margin:17px 0 5px;padding-left:10px}
+.tog{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink3);margin-top:18px;
+ padding:9px 10px;background:var(--paper3);border-radius:6px;cursor:pointer;border:1px solid var(--line2)}
+.tog input{accent-color:var(--verm)}
+.hero{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:38px}
+.kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--verm);font-weight:600;
+ margin-bottom:13px}
+.hero h1{font-size:clamp(31px,4.4vw,50px);margin-bottom:15px}
+.lede{font-size:19px;color:var(--ink2);max-width:66ch}
+.facts{display:flex;flex-wrap:wrap;gap:26px;margin-top:26px}
+.fact b{display:block;font-family:var(--serif);font-size:26px;line-height:1}
+.fact span{font-size:11.5px;color:var(--ink3)}
+section{scroll-margin-top:18px;margin-bottom:50px}
+h2{font-size:31px;margin-bottom:6px}h3{font-size:20px;margin:28px 0 9px}
+.sub{color:var(--ink3);font-size:15px;margin-bottom:20px;max-width:70ch}
+p{margin-bottom:14px;max-width:72ch}
+ul,ol{margin:0 0 15px 24px}li{margin-bottom:8px;max-width:70ch}
+figure{margin:20px 0 24px}
+figure img{width:100%;border:1px solid var(--line);border-radius:9px;display:block;background:var(--white)}
+figcaption{font-size:12.5px;color:var(--ink3);margin-top:9px;font-style:italic}
+.step{background:var(--white);border:1px solid var(--line);border-radius:11px;padding:26px 30px;
+ margin-bottom:20px}
+.shead{display:flex;gap:15px;align-items:flex-start;margin-bottom:4px}
+.sno{flex:none;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--paper);
+ font-family:var(--serif);font-size:16px;display:grid;place-items:center;margin-top:3px}
+.shead h3{margin:0;font-size:21px;flex:1}
+.chk{display:flex;gap:7px;align-items:center;font-size:12px;color:var(--ink3);cursor:pointer;
+ flex:none;padding-top:7px;user-select:none}
+.chk input{accent-color:var(--sage);width:16px;height:16px}
+.meta{font-size:11.5px;color:var(--slate2);margin:0 0 15px 49px}
+.step.done{opacity:.6}.step.done .sno{background:var(--sage)}
+.plain{font-size:16.5px;color:var(--ink2)}
+.why{background:var(--paper3);border-radius:8px;padding:13px 17px;margin:14px 0;font-size:14.5px}
+.why b{color:var(--ink)}
+.code{position:relative;margin:14px 0}
+.code pre{background:#1B1F26;color:#E8E3DA;padding:15px 17px;border-radius:8px;overflow-x:auto;
+ font-family:var(--mono);font-size:12.6px;line-height:1.62}
+.cp{position:absolute;top:7px;right:8px;background:#2E353F;color:#C8CDD4;border:0;padding:4px 10px;
+ border-radius:5px;font-size:11px;cursor:pointer;font-family:var(--sans)}
+.cp:hover{background:#3C4552;color:#fff}.cp.ok{background:var(--sage);color:#fff}
+details{margin:14px 0;border-radius:0 7px 7px 0}
+details summary{cursor:pointer;font-weight:600;font-size:14.5px;list-style:none;display:flex;
+ gap:9px;align-items:baseline;padding:12px 17px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";font-size:12px;transition:transform .18s}
+details[open] summary::before{transform:rotate(90deg)}
+details .body{padding:0 17px 15px 34px;font-size:14.5px}
+.trap{border-left:3px solid var(--verm);background:#FBF0EC}
+.trap summary{color:#A8321F}
+.tech{border-left:3px solid var(--slate2);background:var(--paper3)}
+.tech summary{color:var(--slate)}
+.note{border-left:3px solid var(--slate2);background:var(--paper3);padding:13px 17px;
+ border-radius:0 7px 7px 0;margin:15px 0;font-size:14.5px}
+.warn{border-left:3px solid var(--amber);background:#FDF6E9;padding:13px 17px;
+ border-radius:0 7px 7px 0;margin:15px 0;font-size:14.5px}
+.win{border-left:3px solid var(--sage);background:#F1F4EF;padding:13px 17px;
+ border-radius:0 7px 7px 0;margin:15px 0;font-size:14.5px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.2px}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);
+ border-bottom:1.5px solid var(--line);padding:9px 11px 9px 0}
+td{padding:10px 11px 10px 0;border-bottom:1px solid var(--line2);vertical-align:top}
+.dl{display:block;background:var(--ink);color:var(--paper);padding:18px 22px;border-radius:10px;
+ margin:18px 0;text-decoration:none}
+.dl:hover{text-decoration:none;background:#22272F}
+.dl b{display:block;font-family:var(--serif);font-size:20px;margin-bottom:3px;color:var(--paper)}
+.dl span{font-size:13.5px;color:#A8AEB6}
+.hideNonTrap .step > *:not(.trap):not(.shead):not(.meta){display:none}
+.hideNonTrap .nogo{display:none}
+footer{border-top:1px solid var(--line);padding-top:26px;margin-top:56px;font-size:13px;color:var(--ink3)}
+</style></head><body>
+<div class="shell">
+<aside class="side">
+ <div class="brand"><small>Rebuild guide</small>Centre visit loop</div>
+ <div class="prog"><div class="progbar"><div class="progfill"></div></div>
+  <div class="progtxt">0 of 7 steps done</div></div>
+ <nav class="nav"><a href="#top">Overview</a><a href="#s1">1 Get the code</a><a href="#s2">2 The data</a><a href="#s3">3 Dataverse</a><a href="#s4">4 The phone app</a><a href="#s5">5 Flows and desk app</a><a href="#s6">6 The nightly run</a><a href="#s7">7 Report and checks</a><a href="#traps">Traps</a><a href="#limits">Known limits</a></nav>
+ <label class="tog"><input type="checkbox" id="trapOnly"> Show only the gotchas</label>
+</aside>
+<main class="main">
+<section id="top"><div class="hero"><div class="kick">Rebuild guide &middot; Power Platform, Fabric and Power BI</div><h1>Centre visit loop</h1>
+<p class="lede">Plan a visit, make it, turn what you find into actions, check that the fix held, and let the night decide where to go next.</p>
+<div class="facts"><div class="fact"><b>13 of 13</b><span>nightly runs completed by themselves</span></div><div class="fact"><b>29 of 29</b><span>facts in the model equal a separate recount</span></div><div class="fact"><b>0 of 1,231</b><span>visit scores differ from the rule</span></div></div>
+<p class="plain" style="margin-top:22px"><b>The company is fictional and all data is synthetic.</b> Sarang Riang Early Years runs 64 tadika in four Malaysian regions, some with a taska wing, with 10 programme
+coaches. No child or parent record exists anywhere. There is no live link: you build it in your own tenant in about two and a half hours.</p>
+<p><a href="https://github.com/BIVenture2025/centre-visit-loop"><b>Source on GitHub</b></a> &middot; <a href="https://github.com/BIVenture2025/centre-visit-loop/archive/refs/heads/main.zip">Download ZIP</a> &middot; <a href="https://github.com/BIVenture2025/centre-visit-loop/blob/main/docs/BUILD_RECORD.md">Build record</a></p>
+<div class="why"><b>Why a loop.</b> A post-visit survey on its own only describes problems. Here each problem gets an owner and a date, the next visit checks the fix, and
+the result changes who is visited first. In the data, only 53.7% of fixes held: the same problem did not come back at that centre in the next 90 days. A one-way survey would never show that.</div>
+<figure><img src="img/app_screens.jpg" alt="The coach&#x27;s app: today&#x27;s visits, a centre, the survey and the check on earlier actions" loading="lazy"><figcaption>The coach's app: today's visits, a centre, the survey and the check on earlier actions</figcaption></figure></section>
+
+<section id="s1"><div class="step">
+ <div class="shead"><div class="sno">1</div><h3>Get the code and check what you need</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 15 min</p>
+ 
+<p class="plain">One repository holds every part of the loop: the data, the Dataverse tables, the phone app, the desk app, the flows, the Fabric items and
+the report.</p>
+<p><a href="https://github.com/BIVenture2025/centre-visit-loop/archive/refs/heads/main.zip"><b>Download the repository (ZIP)</b></a>, or clone it:</p>
+<div class="code"><pre>git clone https://github.com/BIVenture2025/centre-visit-loop.git
+cd centre-visit-loop
+python3 --version               # 3.10 or later
+pip install -r requirements.txt
+az login                        # every script uses your own sign-in; none stores a token</pre></div><div class="note">You need: a Power Platform environment with Dataverse where you are System Administrator, a Fabric capacity (a trial works), Power BI Desktop to look at the report, and the Azure CLI. The Dataverse connector is premium, so the app and flows need a premium plan or a developer environment.</div>
+<p>Then put your own values in four places:</p>
+<table><thead><tr><th style="width:34%">File</th><th>What to set</th></tr></thead><tbody>
+<tr><td><code>dataverse/dv.py</code></td><td><code>ORG</code>: your environment's address</td></tr>
+<tr><td><code>dataverse/flows.py</code></td><td>The ids of a Dataverse and an Office 365 Outlook connection, and <code>DEMO_INBOX</code>, the one mailbox that gets every email</td></tr>
+<tr><td><code>fabric/setup.py</code></td><td><code>CAPACITY</code>: the id of your Fabric capacity</td></tr>
+<tr><td><code>fabric/items/copyjobs.py</code></td><td><code>CONN</code>: a Dataverse connection made once in Fabric under Manage connections</td></tr>
+</tbody></table>
+</div></section>
+<section id="s2"><div class="step">
+ <div class="shead"><div class="sno">2</div><h3>Make the data and test the rule offline</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 10 min</p>
+ 
+<p class="plain">Nothing is downloaded. A seeded generator plays two years of visits for 64 centres, week by week. Then the gold build runs on your own machine,
+before any tenant is involved.</p>
+<div class="code"><pre>python3 data/gen.py data/out                       # VERDICT GEN_OK
+python3 data/scoring.py                            # 17 test cases, 0 mismatches
+python3 data/facts_build.py &quot;data/out&quot; &quot;data/facts.json&quot;   # 29 facts recounted from the raw files
+python3 fabric/engine/replay.py &quot;data/out&quot; &quot;data/facts.json&quot;   # VERDICT REPLAY_OK</pre></div><div class="why"><b>One rule, three places.</b> The visit score is 35% centre readiness, 35% teacher capability, 15% learning environment and 15% compliance. The same rule is written in Python, in the app and in the gold tables. <code>score_vectors.json</code> holds the test cases all of them must pass.</div><details class="tech"><summary>Seven patterns planted in the data</summary><div class="body"><p>The docstring of <code>data/gen.py</code> lists them, so you can check that the report finds them. Examples: franchised centres in Johor slip from April 2026, one coach is on leave for 12 weeks in 2025, and one coach follows up less than the others.</p></div></details>
+</div></section>
+<section id="s3"><div class="step">
+ <div class="shead"><div class="sno">3</div><h3>Build the Dataverse tables and load them</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 15 min</p>
+ 
+<p class="plain">Two scripts create the solution <code>SarangRiangVisits</code>, its 7 tables and the lookups between them, then load 4,434 rows. Both read before they
+write, so running them again changes nothing that is already right.</p>
+<div class="code"><pre>python3 dataverse/provision.py          # VERDICT PROVISION_OK
+python3 dataverse/seed.py data/out      # VERDICT SEED_OK: row counts and totals equal the files</pre></div><details class="trap"><summary>A column called Status</summary><div class="body"><p>Dataverse already has a system column shown as <i>Status</i>. A second one with the same label confuses Power Fx. Use the logical name, <code>srv_status</code>, in every formula.</p></div></details>
+</div></section>
+<section id="s4"><div class="step">
+ <div class="shead"><div class="sno">4</div><h3>Build the phone app</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 35 min</p>
+ 
+<p class="plain">The app has four screens for the coach (today, a centre, the visit, the check on earlier actions) and one that tests the scoring rule. It is written by a Python script as <code>.pa.yaml</code> files and
+compiled into an open Studio session by Microsoft's Canvas Authoring MCP server.</p>
+<figure><img src="img/app_plan_and_check.jpg" alt="Today, a centre, and the check on earlier actions. Preview at phone size, invented data" loading="lazy"><figcaption>Today, a centre, and the check on earlier actions. Preview at phone size, invented data</figcaption></figure>
+<ol><li>In Power Apps, open the solution and choose <b>New &gt; App &gt; Canvas app</b>, <b>Phone</b> layout. Name it <code>Sarang Visits</code>.</li>
+<li>Add six tables: Team Members, Centres, Visit Plans, Visits, Actions, Centre Scores. The MCP server cannot add data for you.</li>
+<li>Turn on coauthoring under <b>Settings &gt; Updates</b> and save.</li>
+<li>Generate the files, connect the MCP server to the app and compile <code>app/src</code>.</li></ol>
+<div class="code"><pre>python3 app/gen_app.py kit app app/src</pre></div>
+<p>Open the Score self-test at the foot of the Today screen. It should say 10 of 10.</p>
+<details class="trap"><summary>In a phone app, one unit is half a pixel</summary><div class="body"><p>A phone-layout app reports a width of 780 on a phone that is 390 pixels wide. Text set at 14 shows at 7, and a button 44 high is only 22 to the finger. Nothing warns you: the app compiles and looks fine in the editor. <code>gen_app.py</code> writes every size in screen pixels and multiplies once, with <code>UNITS = 2</code>. Always look at the phone-size preview.</p></div></details><details class="trap"><summary>A text inside a row does not pass the tap on</summary><div class="body"><p>In a gallery, tapping a modern Text control does nothing unless that control has its own <code>OnSelect</code>. Give each text in the row the same action as the row.</p></div></details><figure><img src="img/app_visit.jpg" alt="Check in, then the first survey step. The score updates as the answers go in" loading="lazy"><figcaption>Check in, then the first survey step. The score updates as the answers go in</figcaption></figure><div class="warn"><b>Not tested on a phone yet.</b> The room photo and the location are built, and a visit saves correctly without them. Nobody has taken a photo or allowed location on a real phone.</div>
+</div></section>
+<section id="s5"><div class="step">
+ <div class="shead"><div class="sno">5</div><h3>Add the flows, the desk app and the roles</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 15 min</p>
+ 
+<p class="plain">Three flows close the gaps between visits. The desk app gives the regional lead the overdue list and the plans to approve.</p>
+<table><thead><tr><th style="width:30%">Flow</th><th style="width:20%">Runs</th><th>Does</th></tr></thead><tbody>
+<tr><td>SRV Raise actions from a visit</td><td>When a visit is submitted</td><td>One action per problem, due by rule. Skips a problem that is already open at that centre. One email to the principal</td></tr>
+<tr><td>SRV Remind and escalate</td><td>Daily, 07:31</td><td>Actions 7 days late go to the regional lead. One reminder per coach</td></tr>
+<tr><td>SRV Monthly visit plan</td><td>1st of the month, 06:13</td><td>Proposes visits that fall due this month. The lead approves them</td></tr>
+</tbody></table>
+<div class="code"><pre>python3 dataverse/flows.py             # VERDICT FLOWS_OK, all three turned on
+python3 dataverse/app_desk.py          # VERDICT APP_DESK_OK
+python3 dataverse/roles_solution.py    # three roles; adds the phone app to the solution
+python3 dataverse/flow_test.py         # sends one test visit and checks the actions it raises</pre></div><div class="note">The test leaves one visit and its actions in the tables, named <code>V-TEST-...</code>. Delete them yourself when you have looked at them. To make an installable package from your own environment, run <code>dataverse/export_solution.py</code>.</div>
+</div></section>
+<section id="s6"><div class="step">
+ <div class="shead"><div class="sno">6</div><h3>Build the nightly run in Fabric</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 30 min</p>
+ 
+<p class="plain">Each night one notebook copies the Dataverse tables in, builds the gold tables, ranks the centres and writes the priority back to the app.</p>
+<div class="code"><pre>python3 fabric/setup.py                # makes the workspace and Lakehouse, writes fabric/ids.json
+cd fabric
+python3 fab_c3.py upload copyjobs notebook run      # first run, as at 11 December 2026
+python3 fab_c3.py pipeline schedule                 # nightly at 01:17 Malaysia time</pre></div>
+<table><thead><tr><th style="width:40%">Check</th><th>Expected on the first run</th></tr></thead><tbody>
+<tr><td>Notebook verdict</td><td>GOLD_OK, about 6 minutes</td></tr>
+<tr><td>Rows copied in</td><td>1,231 visits, 1,405 plans, 1,706 actions</td></tr>
+<tr><td>Scores that differ from the rule</td><td>0 of 1,231</td></tr>
+<tr><td>Centre scores written back</td><td>64 of 64</td></tr>
+<tr><td>Risk model</td><td>AUC about 0.50, so the priority uses the rule</td></tr>
+</tbody></table>
+<div class="why"><b>Why the model is not used.</b> The floor was set before the test: a held-out AUC of at least 0.60, and better than the simple guess that a centre which slipped last quarter slips again. The model scored 0.505. It is logged and shown in the report, and the priority uses a plain rule: 50 for risk, 30 for how late the visit is and 20 for overdue actions.</div><figure><img src="img/report_risk_next_visits.jpg" alt="The report says which source the priority uses, and shows the test that decided it" loading="lazy"><figcaption>The report says which source the priority uses, and shows the test that decided it</figcaption></figure>
+</div></section>
+<section id="s7"><div class="step">
+ <div class="shead"><div class="sno">7</div><h3>Publish the model and report, then check every number</h3>
+ <label class="chk"><input type="checkbox"> done</label></div>
+ <p class="meta">about 20 min</p>
+ 
+<p class="plain">One script writes the Direct Lake model and the 9-page report, publishes both and asks the model for the 29 facts.</p>
+<div class="code"><pre>cd fabric
+python3 fab_c4.py build check model facts report    # VERDICT FAB_C4_OK, facts 29 of 29</pre></div><figure><img src="img/report_overview.jpg" alt="Overview: is the plan being followed, and which centres need help first" loading="lazy"><figcaption>Overview: is the plan being followed, and which centres need help first</figcaption></figure><figure><img src="img/report_actions.jpg" alt="Actions: what is open, how old it is, and who has it" loading="lazy"><figcaption>Actions: what is open, how old it is, and who has it</figcaption></figure><figure><img src="img/report_what_would_help.jpg" alt="What would help: the coaches&#x27; own ranking" loading="lazy"><figcaption>What would help: the coaches' own ranking</figcaption></figure><div class="note">Row-level security limits each regional lead to one region. Add people to the roles in the workspace. The model's AI access setting is left at its default, On, because the data is synthetic.</div><details class="trap"><summary>The facts match on the first day only</summary><div class="body"><p>The facts are fixed at 11 December 2026. Once the nightly run uses today's date, open actions become overdue and the numbers move. To check again, run the notebook with <code>asof</code> set to 2026-12-11.</p></div></details>
+</div></section><h2 id="traps">Traps met in the build</h2>
+<details class="trap"><summary>Studio drops two layout settings</summary><div class="body"><p>On compile, Studio removed <i>Stretch</i> and <i>Fill portions 1</i> from containers and galleries. Set the alignment on the parent container instead, which Studio keeps.</p></div></details><details class="trap"><summary>An exported app names your environment</summary><div class="body"><p>The solution zip looks clean, and its validator passes. The app file inside still holds your environment's address in several places. Look inside the <code>.msapp</code> before you share a package.</p></div></details><details class="trap"><summary>No public link with row-level security</summary><div class="body"><p>Publish to web refuses a model with row-level security. Decide early whether you want the link or the security.</p></div></details><details class="trap"><summary>A subtitle that reads the wrong table</summary><div class="body"><p>The report passed every validator while one measure behind the subtitles read a table that did not exist in that place. Only looking at the pages showed it.</p></div></details><h2 id="limits">Known limits</h2>
+<ul><li>The photo and location at check-in have not been tested on a real phone.</li>
+<li>The app was checked in the Power Apps preview at phone size, not in the phone app.</li>
+<li>The monthly plan flow has its first scheduled run on 1 January 2027.</li>
+<li>The nightly copy replaces the tables in full. That is fine for 4,434 rows and would need changing for a much larger group.</li>
+<li>Principals have no app. They get an email, and in the demo every email goes to one inbox.</li></ul>
+<h2 id="notdo">What this does not do</h2>
+<p>It does not hold any record about a child or a parent, and it is not a licensing tool: the compliance items are the fictional company's own checklist.
+The company, its centres and its people are invented.</p>
+
+<footer>Built by <b>Yeong Wai Son</b>, Kuala Lumpur &middot; <a href="https://github.com/BIVenture2025/centre-visit-loop">Source on GitHub</a> &middot; <a href="https://github.com/BIVenture2025/centre-visit-loop/archive/refs/heads/main.zip">Download ZIP</a> &middot; MIT licence. Synthetic data; Sarang Riang Early Years is fictional.</footer>
+</main></div>
+<script>
+const boxes=[...document.querySelectorAll('.chk input')];
+const fill=document.querySelector('.progfill'),ptxt=document.querySelector('.progtxt');
+function upd(){const n=boxes.filter(b=>b.checked).length;
+ fill.style.width=(n/boxes.length*100)+'%';ptxt.textContent=n+' of '+boxes.length+' steps done';}
+boxes.forEach(b=>b.addEventListener('change',()=>{b.closest('.step').classList.toggle('done',b.checked);upd();}));
+upd();
+document.querySelectorAll('.code').forEach(c=>{const b=document.createElement('button');
+ b.className='cp';b.textContent='Copy';
+ b.onclick=()=>navigator.clipboard.writeText(c.querySelector('pre').innerText).then(()=>{
+  b.textContent='Copied';b.classList.add('ok');setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1400)});
+ c.appendChild(b);});
+const links=[...document.querySelectorAll('.nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
+ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),
+ {rootMargin:'-12% 0px -78% 0px'}).observe&&secs.forEach(s=>
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)
+ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}),
+ {rootMargin:'-12% 0px -78% 0px'}).observe(s));
+document.getElementById('trapOnly').addEventListener('change',e=>
+ document.body.classList.toggle('hideNonTrap',e.target.checked));
+</script></body></html>

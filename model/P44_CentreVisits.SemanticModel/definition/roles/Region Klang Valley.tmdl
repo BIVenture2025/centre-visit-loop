@@ -1,0 +1,6 @@
+/// Sees the centres of Klang Valley only.
+role 'Region Klang Valley'
+	modelPermission: read
+
+	tablePermission dim_centre = dim_centre[Region] = "Klang Valley"
+

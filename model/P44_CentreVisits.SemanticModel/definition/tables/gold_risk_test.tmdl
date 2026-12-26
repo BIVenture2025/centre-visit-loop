@@ -1,0 +1,56 @@
+/// Held-out quarter scores per centre.
+table gold_risk_test
+	isHidden
+	lineageTag: d924aeec-4cb8-5210-b64e-7c152b71b64d
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: 3b7aaca0-180e-5a82-9627-ddebb1d649ee
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		isHidden
+		lineageTag: 711c1a36-e67b-5f7b-be89-efc8ae209053
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModelScore
+		dataType: double
+		isHidden
+		lineageTag: bf308fb0-168f-5738-b5ac-82c212d3e838
+		summarizeBy: none
+		sourceColumn: ModelScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlippedThisQuarter
+		dataType: int64
+		isHidden
+		lineageTag: 94e83565-8ef2-5828-9919-4522a883fa94
+		summarizeBy: none
+		sourceColumn: SlippedThisQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlippedNext
+		dataType: int64
+		isHidden
+		lineageTag: cb2a1f29-e432-524e-b96a-dfcf7588b0a3
+		summarizeBy: none
+		sourceColumn: SlippedNext
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_risk_test = entity
+		mode: directLake
+		source
+			entityName: gold_risk_test
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

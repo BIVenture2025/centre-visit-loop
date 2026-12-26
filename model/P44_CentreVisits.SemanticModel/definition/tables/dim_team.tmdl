@@ -1,0 +1,44 @@
+/// Coaches, regional leads and the head of programme quality.
+table dim_team
+	lineageTag: cc904312-870a-5328-9cef-691ea7f00df7
+
+	/// Team member code.
+	column TeamCode
+		dataType: string
+		lineageTag: 65769950-d523-5676-862e-e6e0244f61b9
+		summarizeBy: none
+		sourceColumn: TeamCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Name (fictional).
+	column TeamName
+		dataType: string
+		lineageTag: bf2d9463-5630-5c34-a6a6-2b8793d7b52b
+		summarizeBy: none
+		sourceColumn: TeamName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Role
+		dataType: string
+		lineageTag: d3b0fa9b-7a3d-5a99-a090-3408779d48ea
+		summarizeBy: none
+		sourceColumn: Role
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: a6f7d42d-4474-50af-9655-931bee24ca61
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_team = entity
+		mode: directLake
+		source
+			entityName: dim_team
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

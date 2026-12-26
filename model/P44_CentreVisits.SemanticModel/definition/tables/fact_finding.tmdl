@@ -1,0 +1,58 @@
+/// One row per survey item ticked at a visit.
+table fact_finding
+	lineageTag: a25ead47-4bb6-5276-91e2-f5be3fc3e1f5
+
+	column VisitRef
+		dataType: string
+		isHidden
+		lineageTag: 4d40c2e4-3c3f-535e-8856-ab20717bb01e
+		summarizeBy: none
+		sourceColumn: VisitRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: bbe76cd3-8904-512f-9d35-60840e8c5b06
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 1ca4273a-7c72-56b7-ad4d-36807c9b5914
+		summarizeBy: none
+		sourceColumn: VisitDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Did not work, Worked, Activity, Would help most, Would help next, Environment, Compliance failed.
+	column Kind
+		dataType: string
+		lineageTag: cf082f4d-e928-58a1-b0df-eebe9c1d073a
+		summarizeBy: none
+		sourceColumn: Kind
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The survey item.
+	column Item
+		dataType: string
+		lineageTag: e8c09621-c653-5b98-8541-6ddc42d6640f
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_finding = entity
+		mode: directLake
+		source
+			entityName: fact_finding
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

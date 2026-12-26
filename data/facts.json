@@ -1,0 +1,209 @@
+{
+ "about": "P44 facts: recounted from the generated CSVs (data/out) by facts_build.py, as of the data anchor 2026-12-11. The model must return each value; answer_check.py compares them at the Build exit.",
+ "anchor": "2026-12-11",
+ "facts": [
+  {
+   "id": "centres",
+   "dax": "[Centres]",
+   "value": 64,
+   "tol": 0,
+   "source": "centres.csv rows"
+  },
+  {
+   "id": "visits",
+   "dax": "[Visits]",
+   "value": 1231,
+   "tol": 0,
+   "source": "visits.csv rows"
+  },
+  {
+   "id": "unplanned_visits",
+   "dax": "[Unplanned Visits]",
+   "value": 13,
+   "tol": 0,
+   "source": "visits.csv with no plan key"
+  },
+  {
+   "id": "plans_due",
+   "dax": "[Plans Due]",
+   "value": 1370,
+   "tol": 0,
+   "source": "plans.csv planned_for on or before 2026-12-11"
+  },
+  {
+   "id": "plans_done",
+   "dax": "[Plans Done]",
+   "value": 1218,
+   "tol": 0,
+   "source": "due plans with status Done"
+  },
+  {
+   "id": "plans_missed",
+   "dax": "[Plans Missed]",
+   "value": 152,
+   "tol": 0,
+   "source": "due plans with status Missed"
+  },
+  {
+   "id": "coverage",
+   "dax": "[Coverage %]",
+   "value": 0.8890510948905109,
+   "tol": 0.0001,
+   "source": "Done / (Done + Missed), due plans"
+  },
+  {
+   "id": "health_index",
+   "dax": "[Health Index]",
+   "value": 64.7265625,
+   "tol": 0.01,
+   "source": "mean over rated centres of the average of each centre's last three visit scores"
+  },
+  {
+   "id": "tier_champion",
+   "dax": "[Champion Centres]",
+   "value": 22,
+   "tol": 0,
+   "source": "centres by tier from the health index at 2026-12-11"
+  },
+  {
+   "id": "tier_developing",
+   "dax": "[Developing Centres]",
+   "value": 37,
+   "tol": 0,
+   "source": "centres by tier from the health index at 2026-12-11"
+  },
+  {
+   "id": "tier_critical",
+   "dax": "[Critical Centres]",
+   "value": 5,
+   "tol": 0,
+   "source": "centres by tier from the health index at 2026-12-11"
+  },
+  {
+   "id": "actions_raised",
+   "dax": "[Actions Raised]",
+   "value": 1706,
+   "tol": 0,
+   "source": "actions.csv rows"
+  },
+  {
+   "id": "actions_open",
+   "dax": "[Open Actions]",
+   "value": 75,
+   "tol": 0,
+   "source": "status Open at 2026-12-11"
+  },
+  {
+   "id": "actions_awaiting",
+   "dax": "[Awaiting Check]",
+   "value": 60,
+   "tol": 0,
+   "source": "status Awaiting check"
+  },
+  {
+   "id": "actions_overdue",
+   "dax": "[Overdue Actions]",
+   "value": 36,
+   "tol": 0,
+   "source": "Open and due before 2026-12-11"
+  },
+  {
+   "id": "actions_escalated_open",
+   "dax": "[Escalated Open Actions]",
+   "value": 31,
+   "tol": 0,
+   "source": "Open and escalated"
+  },
+  {
+   "id": "actions_fixed",
+   "dax": "[Actions Fixed]",
+   "value": 1571,
+   "tol": 0,
+   "source": "status Fixed"
+  },
+  {
+   "id": "days_to_close",
+   "dax": "[Avg Days to Close]",
+   "value": 47.69637173774666,
+   "tol": 0.01,
+   "source": "closed_on (checked fixed at a visit) - raised_on over Fixed actions"
+  },
+  {
+   "id": "days_to_done",
+   "dax": "[Avg Days to Done]",
+   "value": 24.667688534641325,
+   "tol": 0.01,
+   "source": "done_on (centre marked it done) - raised_on, every action with a done date"
+  },
+  {
+   "id": "fix_held",
+   "dax": "[Fix Held %]",
+   "value": 0.5368975903614458,
+   "tol": 0.0001,
+   "source": "Fixed actions closed by 2026-09-12 whose finding was not raised again at the centre within 90 days"
+  },
+  {
+   "id": "top_didnt_count",
+   "dax": "CALCULATE ( [Findings], fact_finding[Kind] = \"Did not work\", fact_finding[Item] = \"Teacher turnover\" )",
+   "value": 236,
+   "tol": 0,
+   "source": "most frequent 'what did not work' item: Teacher turnover"
+  },
+  {
+   "id": "top_help_count",
+   "dax": "CALCULATE ( [Findings], fact_finding[Kind] = \"Would help most\", fact_finding[Item] = \"More coaching visits\" )",
+   "value": 373,
+   "tol": 0,
+   "source": "most frequent rank-1 help item: More coaching visits"
+  },
+  {
+   "id": "enrolled_nov_2026",
+   "dax": "CALCULATE ( [Enrolled], dim_date[Date] = DATE ( 2026, 11, 1 ) )",
+   "value": 4981,
+   "tol": 0,
+   "source": "outcomes.csv November 2026"
+  },
+  {
+   "id": "enrolled_nov_2025",
+   "dax": "CALCULATE ( [Enrolled], dim_date[Date] = DATE ( 2025, 11, 1 ) )",
+   "value": 5089,
+   "tol": 0,
+   "source": "outcomes.csv November 2025"
+  },
+  {
+   "id": "johor_franchised_hi",
+   "dax": "CALCULATE ( [Health Index], dim_centre[Region] = \"Johor\", dim_centre[Ownership] = \"Franchised\" )",
+   "value": 50.03787878787878,
+   "tol": 0.01,
+   "source": "planted pattern P2"
+  },
+  {
+   "id": "kv_q3_2025_coverage",
+   "dax": "CALCULATE ( [Coverage %], dim_centre[Region] = \"Klang Valley\", DATESBETWEEN ( dim_date[Date], DATE ( 2025, 7, 1 ), DATE ( 2025, 9, 30 ) ) )",
+   "value": 0.7894736842105263,
+   "tol": 0.0001,
+   "source": "planted pattern P3"
+  },
+  {
+   "id": "escalation_share_t05",
+   "dax": "CALCULATE ( [Escalation Share], dim_team[TeamCode] = \"T05\" )",
+   "value": 0.5897435897435898,
+   "tol": 0.0001,
+   "source": "planted pattern P4 (by raising coach)"
+  },
+  {
+   "id": "escalation_share_all",
+   "dax": "[Escalation Share]",
+   "value": 0.36811254396248533,
+   "tol": 0.0001,
+   "source": "escalated actions / all actions"
+  },
+  {
+   "id": "kp2026_share_q1_2026",
+   "dax": "CALCULATE ( [KP2026 Visit Share], DATESBETWEEN ( dim_date[Date], DATE ( 2026, 1, 1 ), DATE ( 2026, 3, 31 ) ) )",
+   "value": 0.589041095890411,
+   "tol": 0.0001,
+   "source": "planted pattern P6"
+  }
+ ]
+}

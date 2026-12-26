@@ -1,0 +1,35 @@
+model Model
+	culture: en-MY
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-MY
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_centre
+ref table dim_team
+ref table dim_date
+ref table fact_visit
+ref table fact_finding
+ref table fact_plan
+ref table fact_action
+ref table fact_centre_month
+ref table fact_centre_quarter
+ref table gold_centre_score
+ref table gold_model_eval
+ref table gold_risk_test
+ref table _measures
+
+ref cultureInfo en-MY
+
+ref role 'Region Klang Valley'
+ref role 'Region Penang'
+ref role 'Region Johor'
+ref role 'Region Perak'
+ref role 'All regions'
+

@@ -1,0 +1,68 @@
+relationship r_fact_visit_centrecode
+	fromColumn: fact_visit.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_fact_visit_coachcode
+	fromColumn: fact_visit.CoachCode
+	toColumn: dim_team.TeamCode
+
+relationship r_fact_visit_visitdate
+	fromColumn: fact_visit.VisitDate
+	toColumn: dim_date.Date
+
+relationship r_fact_finding_centrecode
+	fromColumn: fact_finding.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_fact_finding_visitdate
+	fromColumn: fact_finding.VisitDate
+	toColumn: dim_date.Date
+
+relationship r_fact_plan_centrecode
+	fromColumn: fact_plan.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_fact_plan_coachcode
+	fromColumn: fact_plan.CoachCode
+	toColumn: dim_team.TeamCode
+
+relationship r_fact_plan_plannedfor
+	fromColumn: fact_plan.PlannedFor
+	toColumn: dim_date.Date
+
+relationship r_fact_action_centrecode
+	fromColumn: fact_action.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_fact_action_coachcode
+	fromColumn: fact_action.CoachCode
+	toColumn: dim_team.TeamCode
+
+relationship r_fact_action_raisedon
+	fromColumn: fact_action.RaisedOn
+	toColumn: dim_date.Date
+
+relationship r_fact_centre_month_centrecode
+	fromColumn: fact_centre_month.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_fact_centre_month_coachcode
+	fromColumn: fact_centre_month.CoachCode
+	toColumn: dim_team.TeamCode
+
+relationship r_fact_centre_month_monthstart
+	fromColumn: fact_centre_month.MonthStart
+	toColumn: dim_date.Date
+
+relationship r_fact_centre_quarter_centrecode
+	fromColumn: fact_centre_quarter.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_gold_centre_score_centrecode
+	fromColumn: gold_centre_score.CentreCode
+	toColumn: dim_centre.CentreCode
+
+relationship r_gold_risk_test_centrecode
+	fromColumn: gold_risk_test.CentreCode
+	toColumn: dim_centre.CentreCode
+

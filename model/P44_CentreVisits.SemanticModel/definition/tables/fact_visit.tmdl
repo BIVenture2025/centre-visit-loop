@@ -1,0 +1,169 @@
+/// One row per submitted visit.
+table fact_visit
+	lineageTag: ae2f9dad-16ca-54f5-8e74-408421fdd225
+
+	/// Visit reference.
+	column VisitRef
+		dataType: string
+		lineageTag: f8337cbe-869a-5f54-ad12-fb429f9548dc
+		summarizeBy: none
+		sourceColumn: VisitRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: 843525a8-d15e-5b47-938d-e681f276c38b
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: 38fdeef1-5547-5582-9679-17d9145eb3f1
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6b86d264-c975-5dc1-9721-001dc70aad81
+		summarizeBy: none
+		sourceColumn: VisitDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanKey
+		dataType: string
+		isHidden
+		lineageTag: ebf4c98d-46a4-5ed3-9aaf-8b9477166e09
+		summarizeBy: none
+		sourceColumn: PlanKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPlanned
+		dataType: int64
+		isHidden
+		lineageTag: 5177e717-8b79-5c3f-8116-b1723a2ea819
+		summarizeBy: none
+		sourceColumn: IsPlanned
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objective
+		dataType: string
+		lineageTag: ac2b9e3d-28a6-5694-af1a-2b9e11e4ee6f
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Optional second objective.
+	column Objective2
+		dataType: string
+		lineageTag: 3a2588c8-bff0-5a7c-a330-acfd4ef0b5a5
+		summarizeBy: none
+		sourceColumn: Objective2
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Relationship with the principal.
+	column Relationship
+		dataType: string
+		lineageTag: 9aac0400-95aa-5f3d-977f-1c8bb05e3fee
+		summarizeBy: none
+		sourceColumn: Relationship
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Centre readiness, 1 to 5.
+	column Readiness
+		dataType: int64
+		formatString: 0
+		lineageTag: 97800eed-6ae7-5e5c-9e8d-eb8afce14769
+		summarizeBy: none
+		sourceColumn: Readiness
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Teacher capability, 1 to 5.
+	column Capability
+		dataType: int64
+		formatString: 0
+		lineageTag: 04201c4d-72e2-5383-a83c-b5d5127c17d2
+		summarizeBy: none
+		sourceColumn: Capability
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Learning environment.
+	column Environment
+		dataType: string
+		lineageTag: 3fbe96a3-302e-5660-88dc-827dfe150d7b
+		summarizeBy: none
+		sourceColumn: Environment
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Compliance items passed, 0 to 3.
+	column Passes
+		dataType: int64
+		formatString: 0
+		lineageTag: 00e27b88-c563-590e-8e8d-985fa55a27da
+		summarizeBy: none
+		sourceColumn: Passes
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Visit score 0 to 100 (scoring.py).
+	column VisitScore
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7d7dfde2-3530-58cd-849f-529f15b9a302
+		summarizeBy: none
+		sourceColumn: VisitScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppScore
+		dataType: double
+		formatString: 0.0
+		isHidden
+		lineageTag: 0fbfbbad-e19f-5cd9-816a-b3ba139cc16e
+		summarizeBy: none
+		sourceColumn: AppScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScoreMatches
+		dataType: int64
+		isHidden
+		lineageTag: 7aa0ee35-f749-5304-b35e-52d477b03bea
+		summarizeBy: none
+		sourceColumn: ScoreMatches
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		isHidden
+		lineageTag: c87dbea6-4ae9-5aba-9190-37cff5a9fe7a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_visit = entity
+		mode: directLake
+		source
+			entityName: fact_visit
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

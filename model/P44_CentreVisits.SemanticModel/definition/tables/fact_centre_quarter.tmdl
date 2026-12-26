@@ -1,0 +1,220 @@
+/// Centre by quarter: the risk model's features and labels.
+table fact_centre_quarter
+	isHidden
+	lineageTag: 43f4946b-bc58-5dc5-a71e-cf3fec6640c4
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: d1ac8a63-e3a7-581f-bf2d-3785ff43a043
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: da58910b-29c8-589d-81db-aff976c23c30
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterEnd
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: bc5ba4b7-a0d4-57e8-b0f9-b648f89bd8a9
+		summarizeBy: none
+		sourceColumn: QuarterEnd
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Complete
+		dataType: int64
+		isHidden
+		lineageTag: 5258b5bb-3285-56a8-80cf-081fdb909438
+		summarizeBy: none
+		sourceColumn: Complete
+
+		annotation SummarizationSetBy = Automatic
+
+	column HealthIndexEnd
+		dataType: double
+		isHidden
+		lineageTag: cebbbfbb-d3e1-5afb-bb70-e5865758a574
+		summarizeBy: none
+		sourceColumn: HealthIndexEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column HealthIndexChange
+		dataType: double
+		isHidden
+		lineageTag: 8b758ed8-abcb-59ea-8042-5ccadf91295e
+		summarizeBy: none
+		sourceColumn: HealthIndexChange
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierEnd
+		dataType: string
+		isHidden
+		lineageTag: c746d22f-4b65-5215-ba57-5527f2e66d40
+		summarizeBy: none
+		sourceColumn: TierEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierRank
+		dataType: int64
+		isHidden
+		lineageTag: fdd3adea-a28d-5aa6-a28f-bbfc1480ea48
+		summarizeBy: none
+		sourceColumn: TierRank
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitsInQuarter
+		dataType: int64
+		isHidden
+		lineageTag: 7187088f-e59e-5850-94b1-ba56335ca766
+		summarizeBy: none
+		sourceColumn: VisitsInQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlansMissedInQuarter
+		dataType: int64
+		isHidden
+		lineageTag: 7ce6f02e-6727-508b-8e8b-54f59274697b
+		summarizeBy: none
+		sourceColumn: PlansMissedInQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoverageInQuarter
+		dataType: double
+		isHidden
+		lineageTag: f53a81e0-0460-5bc8-9e81-6b11ce369bba
+		summarizeBy: none
+		sourceColumn: CoverageInQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenActionsEnd
+		dataType: int64
+		isHidden
+		lineageTag: b1fb7e5d-b643-5e50-8462-d463f83300ab
+		summarizeBy: none
+		sourceColumn: OpenActionsEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverdueActionsEnd
+		dataType: int64
+		isHidden
+		lineageTag: 64f0c61e-eb67-5b90-86b3-967869c63456
+		summarizeBy: none
+		sourceColumn: OverdueActionsEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActionsRaisedInQuarter
+		dataType: int64
+		isHidden
+		lineageTag: b9e80c50-bd6d-5ea5-869a-868fd1eabe1a
+		summarizeBy: none
+		sourceColumn: ActionsRaisedInQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column EscalatedInQuarter
+		dataType: int64
+		isHidden
+		lineageTag: 040d7c84-fea0-5334-a25b-aebc8537ed97
+		summarizeBy: none
+		sourceColumn: EscalatedInQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrolledEnd
+		dataType: int64
+		isHidden
+		lineageTag: 811126a9-93e3-55ae-8f5d-84a369a263ed
+		summarizeBy: none
+		sourceColumn: EnrolledEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column EnrolChangePct
+		dataType: double
+		isHidden
+		lineageTag: 9aa89d98-7e85-5eac-9f2b-dd52b47b8b35
+		summarizeBy: none
+		sourceColumn: EnrolChangePct
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendanceAvg
+		dataType: double
+		isHidden
+		lineageTag: 1b2badec-10f6-5cd0-8071-b42ef33c9601
+		summarizeBy: none
+		sourceColumn: AttendanceAvg
+
+		annotation SummarizationSetBy = Automatic
+
+	column PulseAvg
+		dataType: double
+		isHidden
+		lineageTag: dd2e6a69-5f9e-52ae-94a7-6236602d6500
+		summarizeBy: none
+		sourceColumn: PulseAvg
+
+		annotation SummarizationSetBy = Automatic
+
+	column Franchised
+		dataType: int64
+		isHidden
+		lineageTag: 6b17ab5e-320f-5362-a9af-c811f8908470
+		summarizeBy: none
+		sourceColumn: Franchised
+
+		annotation SummarizationSetBy = Automatic
+
+	column HasTaska
+		dataType: int64
+		isHidden
+		lineageTag: d4d83bb4-beb2-59ad-9c8c-83ac7178f183
+		summarizeBy: none
+		sourceColumn: HasTaska
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlippedThisQuarter
+		dataType: int64
+		isHidden
+		lineageTag: 503670b0-8ac8-557c-880c-16d3dacf7dc9
+		summarizeBy: none
+		sourceColumn: SlippedThisQuarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlippedNext
+		dataType: int64
+		isHidden
+		lineageTag: 5df5f037-605b-5ca6-8d56-b9d577cd464b
+		summarizeBy: none
+		sourceColumn: SlippedNext
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_centre_quarter = entity
+		mode: directLake
+		source
+			entityName: fact_centre_quarter
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

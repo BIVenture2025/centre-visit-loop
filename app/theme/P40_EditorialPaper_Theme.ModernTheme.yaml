@@ -1,0 +1,18 @@
+# Modern theme for Power Apps Studio: Themes > Add a theme > Paste theme.
+# Format: learn.microsoft.com/power-apps/maker/canvas-apps/controls/modern-controls/modern-theming (read 2026-11-10).
+# Overrides pin the brand colour into the Base slot so modern controls match nfColor.Primary.
+Themes:
+  Sarang Editorial:
+    Font: "'Segoe UI', 'Segoe UI', sans-serif"
+    BasePaletteColor: '#a87900'
+    HueTorsion: 0
+    Vibrancy: 0
+    ColorOverrides:
+      Lighter30: '#e9debf'
+      Lighter20: '#d8c38c'
+      Lighter10: '#c2a14c'
+      Base: '#a87900'
+      Darker10: '#8a6300'
+      Darker20: '#765500'
+      Darker30: '#5c4300'
+      Darker40: '#433000'

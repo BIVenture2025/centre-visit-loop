@@ -1,0 +1,157 @@
+/// One row per centre (64).
+table dim_centre
+	lineageTag: 65edd0d5-7687-5467-8bb8-f5d657174e96
+
+	/// Centre code.
+	column CentreCode
+		dataType: string
+		lineageTag: 34a83faa-a323-52b2-8da4-74455aaebb54
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Centre name.
+	column CentreName
+		dataType: string
+		lineageTag: f9eaf96c-b8d4-5117-a43c-3fce41aefa93
+		summarizeBy: none
+		sourceColumn: CentreName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Region; the row-level roles filter on it.
+	column Region
+		dataType: string
+		lineageTag: d550a32b-32a1-59bb-b916-e2c37572c138
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 96dcd827-fcd8-50cf-85e5-fdb0305972cf
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 18ba2ecd-aa30-58c1-9b36-0bc9c4d791fd
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Company-owned or Franchised.
+	column Ownership
+		dataType: string
+		lineageTag: d2896747-d42a-5495-a4b8-76218fb1f8d7
+		summarizeBy: none
+		sourceColumn: Ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Yes when the centre also runs a taska (childcare under 4).
+	column HasTaska
+		dataType: string
+		lineageTag: ff03e08d-73f1-541d-8368-592b20b2192a
+		summarizeBy: none
+		sourceColumn: HasTaska
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Licensed tadika places.
+	column CapacityTadika
+		dataType: int64
+		formatString: #,0
+		lineageTag: 0fbf115b-1304-5b28-b4d1-8c250b77cd8d
+		summarizeBy: none
+		sourceColumn: CapacityTadika
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Taska places.
+	column CapacityTaska
+		dataType: int64
+		formatString: #,0
+		lineageTag: 6443c673-308e-52ae-8411-3f947276a53a
+		summarizeBy: none
+		sourceColumn: CapacityTaska
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 98c870cb-9e53-5e0a-9b91-58717c3be94e
+		summarizeBy: none
+		sourceColumn: OpenedOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: 121ef218-35c1-5371-8eae-a6eae048776a
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Programme coach assigned to the centre.
+	column CoachName
+		dataType: string
+		lineageTag: 5c8624d1-bf60-5a50-a840-458507076675
+		summarizeBy: none
+		sourceColumn: CoachName
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Centre principal (fictional).
+	column Principal
+		dataType: string
+		lineageTag: a648d51d-b945-55b0-9ecc-c0ef60a8a597
+		summarizeBy: none
+		sourceColumn: Principal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Latitude
+		dataType: double
+		isHidden
+		lineageTag: df391a5a-c872-5749-a882-79774af1620d
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = Automatic
+
+	column Longitude
+		dataType: double
+		isHidden
+		lineageTag: 4eeb5a6c-5a00-5398-bd28-3692590e4b12
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Dataverse row id.
+	column CentreId
+		dataType: string
+		isHidden
+		lineageTag: 47d470b3-a332-5cd2-b5f5-0f9a43045981
+		summarizeBy: none
+		sourceColumn: CentreId
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_centre = entity
+		mode: directLake
+		source
+			entityName: dim_centre
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

@@ -1,0 +1,261 @@
+/// One row per action.
+table fact_action
+	lineageTag: edd75c31-23f7-5929-b18d-f003e0152f17
+
+	column ActionRef
+		dataType: string
+		lineageTag: a619fb17-8f09-5613-b6f5-1b94ba7c6664
+		summarizeBy: none
+		sourceColumn: ActionRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: ae12f682-d1aa-5389-81f8-217c2556af29
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: a3f9099c-60db-57c6-adad-408c2409d92e
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column RuleCode
+		dataType: string
+		isHidden
+		lineageTag: 8edf4691-81c3-5395-be2f-f8bfec32c3d0
+		summarizeBy: none
+		sourceColumn: RuleCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column Finding
+		dataType: string
+		lineageTag: 493aea56-f70c-5254-bdf9-32b07d3ba500
+		summarizeBy: none
+		sourceColumn: Finding
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: cefff99d-d0f3-53a9-a08d-f5f749e0413d
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Who fixes it.
+	column OwnerRole
+		dataType: string
+		lineageTag: dce8a5ae-c875-5a9d-8c5e-fff98b5e138d
+		summarizeBy: none
+		sourceColumn: OwnerRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column RaisedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: d5c588b3-48b2-5976-9900-0e4d5cf0c947
+		summarizeBy: none
+		sourceColumn: RaisedOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DueOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 639bcf3f-f746-5164-a308-3de713f0da4f
+		summarizeBy: none
+		sourceColumn: DueOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// The centre reported it done.
+	column DoneOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 96762653-8553-547f-ae84-ed8c47cbbfd4
+		summarizeBy: none
+		sourceColumn: DoneOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Checked fixed at a visit.
+	column ClosedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 604db5fb-5b3b-5a6c-a066-60bd69d6da76
+		summarizeBy: none
+		sourceColumn: ClosedOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Open, Awaiting check or Fixed.
+	column Status
+		dataType: string
+		lineageTag: bb4c504a-49d5-539d-80e2-15cc33d9cae3
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Escalated
+		dataType: string
+		lineageTag: 917bbbdb-dca0-5b94-9fd3-111c1f31c85c
+		summarizeBy: none
+		sourceColumn: Escalated
+
+		annotation SummarizationSetBy = Automatic
+
+	column EscalatedFlag
+		dataType: int64
+		isHidden
+		lineageTag: c3bc662b-d96c-5811-88ff-808d7bf13866
+		summarizeBy: none
+		sourceColumn: EscalatedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column EscalatedOn
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c255012c-39f2-5c60-8dff-9c466aac8f80
+		summarizeBy: none
+		sourceColumn: EscalatedOn
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Times checked at a visit.
+	column VerifyCount
+		dataType: int64
+		formatString: 0
+		lineageTag: 5790bf5d-8061-5bc2-97c4-78607bc079dd
+		summarizeBy: none
+		sourceColumn: VerifyCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column RaisedVisitRef
+		dataType: string
+		isHidden
+		lineageTag: eb8f89c7-d848-5800-abbc-a2b46fbaedf6
+		summarizeBy: none
+		sourceColumn: RaisedVisitRef
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToClose
+		dataType: int64
+		isHidden
+		lineageTag: 39a39deb-cb83-5b5a-8567-7e451faf09c5
+		summarizeBy: none
+		sourceColumn: DaysToClose
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToDone
+		dataType: int64
+		isHidden
+		lineageTag: e428adf9-1f1d-59da-bf1f-19de9e06fde5
+		summarizeBy: none
+		sourceColumn: DaysToDone
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignedTo
+		dataType: string
+		lineageTag: 866cb995-dabc-5ab7-9bd8-07188c642d2d
+		summarizeBy: none
+		sourceColumn: AssignedTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column EscalatedTo
+		dataType: string
+		lineageTag: 88774ed8-b26d-58dc-a9cb-65fa308407d3
+		summarizeBy: none
+		sourceColumn: EscalatedTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysOpen
+		dataType: int64
+		formatString: 0
+		lineageTag: 1ee6c828-3e39-59df-9d73-60f2fbf5ca52
+		summarizeBy: none
+		sourceColumn: DaysOpen
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOpen
+		dataType: int64
+		isHidden
+		lineageTag: 3f460a65-927e-5d67-affb-fdbc215b2104
+		summarizeBy: none
+		sourceColumn: IsOpen
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOverdue
+		dataType: int64
+		isHidden
+		lineageTag: 406db8cf-fe82-54f2-80f2-23a3df97d01f
+		summarizeBy: none
+		sourceColumn: IsOverdue
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Held, Not held or Too recent.
+	column FixHeld
+		dataType: string
+		lineageTag: 3074db03-a131-5f38-bcf4-91c644c5390b
+		summarizeBy: none
+		sourceColumn: FixHeld
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Age of an open action.
+	column AgeBand
+		dataType: string
+		lineageTag: b89dd272-da36-540e-99d6-64ebe5634b40
+		summarizeBy: none
+		sourceColumn: AgeBand
+		sortByColumn: AgeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeBandOrder
+		dataType: int64
+		isHidden
+		lineageTag: edc5251c-7391-58fa-b28f-45906f511bcd
+		summarizeBy: none
+		sourceColumn: AgeBandOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_action = entity
+		mode: directLake
+		source
+			entityName: fact_action
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

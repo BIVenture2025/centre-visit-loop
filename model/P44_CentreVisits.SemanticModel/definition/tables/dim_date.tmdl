@@ -1,0 +1,100 @@
+/// Calendar, 2025-01-01 to 2027-03-31, written by the notebook.
+table dim_date
+	lineageTag: fbf69589-33f7-5736-9a45-1cd8cc2a0f4b
+
+	/// Day.
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 0cf02383-8c8f-5d82-81fa-f3ec34071032
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b9cc08a-857a-53e5-8048-efbeb386b5e7
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	/// First day of the month.
+	column MonthStart
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 7888dc7e-2f3a-5d18-8182-3b0967483aa3
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		isHidden
+		lineageTag: ee77c973-578c-5af9-b263-cff1b65b872f
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthKey
+		dataType: int64
+		isHidden
+		lineageTag: 1f02ebe2-a1a2-5593-bfe9-db70f1a07a14
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Calendar quarter, for example 2026 Q2 (not a school term).
+	column Quarter
+		dataType: string
+		lineageTag: 47ee585f-a9e5-5241-9f7c-43de0057eddd
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuarterKey
+		dataType: int64
+		isHidden
+		lineageTag: 097ffc6b-1428-5d9c-b41e-de874ddce8f5
+		summarizeBy: none
+		sourceColumn: QuarterKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeekStart
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: 8a5f017e-0f0d-5fae-9348-9462ecb2dad0
+		summarizeBy: none
+		sourceColumn: WeekStart
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPast
+		dataType: int64
+		isHidden
+		lineageTag: 148decb9-3a3b-5972-9a7f-a2b73fb09cdc
+		summarizeBy: none
+		sourceColumn: IsPast
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

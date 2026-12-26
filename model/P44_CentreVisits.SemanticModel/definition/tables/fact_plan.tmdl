@@ -1,0 +1,99 @@
+/// One row per planned visit.
+table fact_plan
+	lineageTag: 189a627b-4b0c-58cc-99e3-66e76df940e3
+
+	column PlanKey
+		dataType: string
+		lineageTag: f08579e3-a75a-59c4-bebc-a024f3958721
+		summarizeBy: none
+		sourceColumn: PlanKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: c4af6fe4-24e1-5606-9b55-74b495721f67
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: e91dfbe3-194e-5371-86c4-44e7a696f634
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedFor
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2cb91554-e205-5310-8616-8ad4658a73c4
+		summarizeBy: none
+		sourceColumn: PlannedFor
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Planned, Done, Missed or Cancelled.
+	column Status
+		dataType: string
+		lineageTag: 40b238fa-6123-5e2b-abe1-eb500c8165d7
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column TierAtPlan
+		dataType: string
+		lineageTag: faa1f000-6024-513f-a924-6dbb62170349
+		summarizeBy: none
+		sourceColumn: TierAtPlan
+
+		annotation SummarizationSetBy = Automatic
+
+	column Objective
+		dataType: string
+		lineageTag: 41202155-44a6-5380-94eb-9b6be588ac90
+		summarizeBy: none
+		sourceColumn: Objective
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Proposed or Approved.
+	column Approval
+		dataType: string
+		lineageTag: 53f16679-812f-5f6f-a076-f17b0b55a170
+		summarizeBy: none
+		sourceColumn: Approval
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsDue
+		dataType: int64
+		isHidden
+		lineageTag: 188e3c99-c275-53d5-ad2c-5d98dfc70280
+		summarizeBy: none
+		sourceColumn: IsDue
+
+		annotation SummarizationSetBy = Automatic
+
+	column VisitRef
+		dataType: string
+		isHidden
+		lineageTag: a32c9277-b9ea-5a9d-94d6-2bc2b21f797d
+		summarizeBy: none
+		sourceColumn: VisitRef
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_plan = entity
+		mode: directLake
+		source
+			entityName: fact_plan
+			expressionSource: 'DirectLake - LH_SarangRiang'
+

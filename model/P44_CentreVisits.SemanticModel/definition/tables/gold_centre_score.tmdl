@@ -1,0 +1,198 @@
+/// Current health, risk and visit priority per centre.
+table gold_centre_score
+	lineageTag: 5c3dce9e-e9cb-59e9-a9e3-a370f586c3b6
+
+	column CentreCode
+		dataType: string
+		isHidden
+		lineageTag: d3ace7e0-480c-55d8-9b53-4d50d55a3eb8
+		summarizeBy: none
+		sourceColumn: CentreCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column CentreId
+		dataType: string
+		isHidden
+		lineageTag: 11bfcd5b-55ec-570c-b345-7a6c94ea6389
+		summarizeBy: none
+		sourceColumn: CentreId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachCode
+		dataType: string
+		isHidden
+		lineageTag: d99b53de-76ea-54f3-9fd9-2db5dd53ac7b
+		summarizeBy: none
+		sourceColumn: CoachCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column HealthIndex
+		dataType: double
+		isHidden
+		lineageTag: d1a6952e-7ee1-55de-bc08-b45dc755d8aa
+		summarizeBy: none
+		sourceColumn: HealthIndex
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Tier now.
+	column Tier
+		dataType: string
+		lineageTag: 1ecb7318-ff93-5c69-b108-d50727b6e9cd
+		summarizeBy: none
+		sourceColumn: Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastVisit
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 88d45b32-87e5-5a02-986a-b0ea4c247576
+		summarizeBy: none
+		sourceColumn: LastVisit
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysSinceVisit
+		dataType: int64
+		isHidden
+		lineageTag: eec04232-bd05-5a10-9585-5ed7e2d4ac7c
+		summarizeBy: none
+		sourceColumn: DaysSinceVisit
+
+		annotation SummarizationSetBy = Automatic
+
+	column FrequencyDays
+		dataType: int64
+		isHidden
+		lineageTag: 5c02d9bf-5eae-555f-9f29-e0460ff00585
+		summarizeBy: none
+		sourceColumn: FrequencyDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column NextVisitDue
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: b7d7ef8e-30df-5f13-99b6-eb3c2a37987e
+		summarizeBy: none
+		sourceColumn: NextVisitDue
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column OverdueActions
+		dataType: int64
+		isHidden
+		lineageTag: 4a16d446-823d-522c-a7ea-9930972d433d
+		summarizeBy: none
+		sourceColumn: OverdueActions
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenActions
+		dataType: int64
+		isHidden
+		lineageTag: c7de655e-836c-5392-93ae-692807c9fb26
+		summarizeBy: none
+		sourceColumn: OpenActions
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskModel
+		dataType: double
+		isHidden
+		lineageTag: 4423eeaf-89a0-57c0-8d3c-15903a5052ea
+		summarizeBy: none
+		sourceColumn: RiskModel
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskRule
+		dataType: double
+		isHidden
+		lineageTag: 16e651ca-7ac3-5ce7-921c-4e5f1b2fa0ea
+		summarizeBy: none
+		sourceColumn: RiskRule
+
+		annotation SummarizationSetBy = Automatic
+
+	column RiskScore
+		dataType: double
+		isHidden
+		lineageTag: b4bbd09f-d10b-5b16-aeda-b2ad64f4cc69
+		summarizeBy: none
+		sourceColumn: RiskScore
+
+		annotation SummarizationSetBy = Automatic
+
+	/// High, Medium or Low.
+	column RiskBand
+		dataType: string
+		lineageTag: cf0a3807-826a-53b1-856d-62a261265d76
+		summarizeBy: none
+		sourceColumn: RiskBand
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Model or Rule.
+	column RiskSource
+		dataType: string
+		lineageTag: 7dcaf320-dfd5-5a8d-a916-9f611a1301ba
+		summarizeBy: none
+		sourceColumn: RiskSource
+
+		annotation SummarizationSetBy = Automatic
+
+	column Priority
+		dataType: double
+		isHidden
+		lineageTag: b244c852-03ff-5323-b275-329fb0efb91e
+		summarizeBy: none
+		sourceColumn: Priority
+
+		annotation SummarizationSetBy = Automatic
+
+	/// 1 = visit first, within the coach.
+	column PriorityRank
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e4ef6a8-1617-52a1-8dea-dad7bb0e4e57
+		summarizeBy: none
+		sourceColumn: PriorityRank
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Largest part of the priority.
+	column Reason
+		dataType: string
+		lineageTag: 672b7b85-d488-5c5e-a4c7-cfcad5a23342
+		summarizeBy: none
+		sourceColumn: Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column AsOf
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		lineageTag: d367facd-3dd7-50f2-877c-362557df78a2
+		summarizeBy: none
+		sourceColumn: AsOf
+
+		annotation UnderlyingDateTimeDataType = Date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_centre_score = entity
+		mode: directLake
+		source
+			entityName: gold_centre_score
+			expressionSource: 'DirectLake - LH_SarangRiang'
+
